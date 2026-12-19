@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Bulletin — Definitely Not Annoying</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#171717;--paper:#f7f4ed;--acid:#d9ff45;--pink:#ff6f91;--blue:#9bdcff;--line:#d9d5ca;--muted:#77746d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;font-weight:700;transition:transform .15s,filter .15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #5a42ff;outline-offset:3px}
+.topbar{height:66px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#fff}
+.brand{font-weight:700;letter-spacing:-1px;font-size:20px}.brand span{background:var(--acid);padding:4px 7px;margin-right:7px}.topmeta{font:11px 'DM Mono';text-transform:uppercase;letter-spacing:1px}
+main{max-width:1120px;margin:0 auto;padding:42px 24px 90px}.eyebrow{font:11px 'DM Mono';letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(38px,6vw,70px);line-height:.94;letter-spacing:-4px;margin:14px 0 12px;max-width:760px}h1 em{font-style:normal;color:#777;text-decoration:line-through;text-decoration-color:var(--pink)}
+.intro{max-width:590px;color:#555;font-size:15px;line-height:1.6;margin-bottom:34px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:22px;align-items:start}
+.panel{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.tag{font:10px 'DM Mono';background:var(--acid);padding:6px 8px;text-transform:uppercase}
+.post h2{font-size:27px;letter-spacing:-1.2px;margin:5px 0 8px}.byline{font:11px 'DM Mono';color:var(--muted);margin-bottom:20px}
+.post p{line-height:1.7;color:#444;font-size:14px}.post ul{padding-left:20px;color:#444;line-height:1.8;font-size:14px}
+.newsletter{margin-top:24px;background:#f1eee6;border:1px solid var(--ink);padding:18px}.newsletter h3{margin:0 0 7px;font-size:20px}.newsletter p{font-size:12px;margin:0 0 14px;color:#555}
+.checkrow{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#555;margin:8px 0}.checkrow input{accent-color:#171717;margin-top:2px}
+.bigbtn{background:var(--acid);border:2px solid var(--ink);width:100%;padding:16px;margin-top:12px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.unsubscribe{display:inline-block;margin-top:15px;color:#777;font:11px 'DM Mono';text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.side{display:grid;gap:18px}.side .panel{padding:19px}.side h3{margin:0 0 8px;font-size:17px}.side p{font-size:12px;line-height:1.55;color:#555}.status{display:flex;justify-content:space-between;font:11px 'DM Mono';padding:10px 0;border-top:1px solid var(--line)}
+.progress{height:7px;background:#e7e4dc;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--acid);transition:width .3s}
+.primary{background:var(--ink);color:#fff;padding:12px 15px;width:100%;margin-top:10px}.secondary{background:#fff;border:1.5px solid var(--ink);padding:10px 13px}.pinkbtn{background:var(--pink);border:1.5px solid var(--ink);padding:10px 13px}
+.overlay{position:fixed;inset:0;background:#17171775;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:min(480px,100%);padding:23px;max-height:90vh;overflow:auto;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modalhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.modal h2{font-size:23px;letter-spacing:-1px;margin:0}.x{background:transparent;font-size:21px;padding:2px 8px}
+.toggleline{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee;font-size:13px}.toggleline small{display:block;color:#777;margin-top:3px;font-size:11px}
+.switch{position:relative;width:42px;height:24px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#ddd;border:1px solid #aaa;border-radius:20px;cursor:pointer}.slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:white;border:1px solid #888;border-radius:50%;transition:.18s}.switch input:checked+.slider{background:var(--acid);border-color:var(--ink)}.switch input:checked+.slider:before{transform:translateX(18px);background:var(--ink);border-color:var(--ink)}
+.modalfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;align-items:center}.micro{font:10px 'DM Mono';color:#777}
+.alertnum{font:10px 'DM Mono';letter-spacing:1px;color:#777}.alertcopy{font-size:14px;line-height:1.6;color:#444;margin:18px 0 24px}.alertactions{display:flex;gap:10px}.alertactions button{flex:1}.alertactions button:first-child{background:var(--acid);border:1.5px solid var(--ink);padding:12px}.alertactions button:last-child{background:#fff;border:1.5px solid var(--ink);padding:12px}
+.chat-intro{background:#f7f5ef;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}.chat-lead{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink)}.chat-sub{font-size:11px;line-height:1.45;color:#666;margin:0}.chatbox{height:300px;overflow:auto;background:#f3f1eb;border:1px solid var(--line);padding:13px;display:flex;flex-direction:column;gap:12px}.message-wrap{display:flex;flex-direction:column;max-width:88%;gap:3px}.bot-wrap{align-self:flex-start;align-items:flex-start}.user-wrap{align-self:flex-end;align-items:flex-end}.bubble{width:fit-content;max-width:100%;padding:10px 12px;border:1px solid var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere}.bot{background:white}.user{background:var(--acid)}.seen{font:9px 'DM Mono';color:#68736b;letter-spacing:.1px;padding:0 3px}.typing{font:10px 'DM Mono';color:#777;display:none}.quick{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.quick button{background:#fff;border:1px solid var(--ink);text-align:left;padding:12px 13px;font-size:12px;line-height:1.4;min-height:42px}.quick button:hover{background:#f4f0e5}.quick button:disabled{opacity:.55;cursor:not-allowed}#humanChatForm .primary{white-space:nowrap}
+.final{display:none;text-align:center;padding:28px 12px}.final .checkmark{width:64px;height:64px;border-radius:50%;background:var(--acid);border:2px solid var(--ink);display:grid;place-items:center;font-size:34px;margin:0 auto 16px}.final h2{font-size:30px;letter-spacing:-1.5px;margin:0 0 8px}.final p{font-size:13px;color:#555;line-height:1.6;max-width:340px;margin:0 auto 18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 16px;font:11px 'DM Mono';opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding-top:28px}h1{letter-spacing:-2.5px}.topmeta{display:none}.panel{box-shadow:4px 4px 0 var(--ink)}}
+
+/* Gloom mode: deliberately bleak, low-saturation, and readable.
+   Color changes drift slowly; there are no flashes or strobing effects. */
+:root{
+ --ink:#e0dfdc;--paper:#242426;--acid:#a4a59a;--pink:#9a858a;
+ --blue:#777f83;--line:#555457;--muted:#a19fa0;
+ color-scheme:dark;
+}
+body{background:#242426;color:#e0dfdc;transition:background-color 12s ease,color 12s ease}
+.topbar{background:#303033;color:#e0dfdc;border-color:#111}
+.brand span,.tag{background:#77796f;color:#171719}
+h1 em{color:#888487;text-decoration-color:#9a858a}
+.intro,.post p,.post ul,.side p{color:#b7b4b3}
+.panel,.modal{background:#333336;color:#e0dfdc;border-color:#111;box-shadow:6px 6px 0 #111}
+.panelhead,.modalhead{border-color:#555457}
+.newsletter{background:#29292c;border-color:#666}
+.newsletter p,.checkrow{color:#b7b4b3}
+.bigbtn{background:#77796f;color:#111;border-color:#111;box-shadow:3px 3px 0 #111}
+.primary{background:#77796f;color:#111;border-color:#111}
+.secondary{background:#39393d;color:#e0dfdc;border-color:#777}
+.pinkbtn,.human{background:#8e777d;color:#111;border-color:#111}
+.unsubscribe{color:#c0bdbb}
+.toggleline{border-color:#555}
+.slider{background:#555;border-color:#888}
+.switch input:checked+.slider{background:#a4a59a}
+.switch input:checked+.slider:before{background:#171719}
+.chatbox{background:#29292c;border-color:#555}
+.bubble.bot{background:#3b3b3f;color:#e0dfdc;border-color:#666}
+.bubble.user{background:#77796f;color:#111;border-color:#111}
+.progress{background:#4b4b4e}
+.progress span{background:#a4a59a}
+.status{border-color:#555}
+.modal .alertactions button:first-child{background:#a4a59a;color:#111}
+.modal .alertactions button:last-child{background:#39393d;color:#e0dfdc}
+.final .checkmark{background:#a4a59a;color:#111}
+.toast{background:#dedbd5;color:#222}
+@keyframes redToYellowWash{
+  0%,100%{background-color:#5b2020}
+  50%{background-color:#80612a}
+}
+body{animation:redToYellowWash 14s ease-in-out infinite}
+.topbar,.panel,.modal,.newsletter,.chatbox{
+  transition:background-color 14s ease-in-out,border-color 14s ease-in-out;
+}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important;background-color:#5b2020!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important;transition:none!important}
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0.01ms!important}
+}
+
+
+
+
+
+
+/* Editorial layout refresh */
+body{background:#713f28;color:#e7e4df}
+.topbar{background:#303033;border-bottom:2px solid #111;padding:0 max(24px,calc((100vw - 1240px)/2));color:#e7e4df}
+.brand{letter-spacing:.4px;font-size:17px}.brand span{background:#a4a59a;color:#181819}
+.topmeta{color:#aaa7a4}
+main{max-width:1280px;padding:34px 26px 80px}
+body{background-image:linear-gradient(135deg,#75432c 0%,#6a3927 52%,#804b2e 100%);background-attachment:fixed}
+.eyebrow{color:#aaa7a4}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:12px 0 32px}
+.masthead h1{font-size:clamp(42px,5vw,64px);letter-spacing:-3.4px;margin:8px 0 12px;color:#eee}
+.masthead h1 em{color:#b8b2ad;text-decoration-color:#a68170}
+.masthead .intro{margin:0;max-width:580px;color:#d0c8c2}
+.issue-stamp{font:10px 'DM Mono';line-height:1.8;letter-spacing:1.4px;text-align:right;color:#d2c8c0;border:1px solid #b28b76;padding:12px 16px;min-width:118px}
+.issue-stamp span{color:#b5a69e}
+.layout{grid-template-columns:minmax(0,1.72fr) minmax(290px,.78fr);gap:30px;align-items:start}
+.feed-column{min-width:0;padding-right:28px;border-right:2px solid rgba(220,125,91,.9)}
+.feed-heading{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid rgba(238,226,216,.35);padding-bottom:13px;margin-bottom:18px}
+.feed-heading h2{margin:5px 0 0;font-size:25px;letter-spacing:-1px;color:#f0ece8}
+.feed-count{font:10px 'DM Mono';letter-spacing:1px;color:#c5b8ae}
+.article-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid rgba(238,226,216,.28);color:#e7e4df}
+.article-card.featured{grid-template-columns:190px minmax(0,1fr);padding-top:8px;padding-bottom:24px}
+.article-art{min-height:142px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:#474448;border:1px solid #171719;color:#e6e0d9;font:10px 'DM Mono';letter-spacing:1.5px;box-shadow:5px 5px 0 #171719}
+.featured .article-art{min-height:180px}
+.article-art b{font:700 44px 'Space Grotesk';letter-spacing:-3px;align-self:flex-end;color:#b4b2a7}
+.article-art b span{font:11px 'DM Mono';letter-spacing:1px}
+.art-library{background:linear-gradient(145deg,#35393a,#5a5147 65%,#8a5b3e)}
+.art-canteen{background:linear-gradient(145deg,#55413b,#8a5b42 60%,#b28b63)}
+.art-wifi{background:linear-gradient(145deg,#313a40,#4d5960 60%,#7c817b)}
+.art-study{background:linear-gradient(145deg,#4a4148,#65515c 60%,#8a6a64)}
+.article-copy{display:flex;flex-direction:column;min-width:0}
+.article-meta,.reader-meta{display:flex;gap:9px;align-items:center;font:10px 'DM Mono';letter-spacing:1px;color:#b7aaa1;text-transform:uppercase}
+.article-copy h3{font-size:clamp(18px,2vw,24px);letter-spacing:-.8px;line-height:1.15;margin:10px 0 8px;color:#f0ece8}
+.article-copy p{font-size:13px;line-height:1.65;color:#c6bfba;margin:0 0 16px;max-width:620px}
+.article-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;font:10px 'DM Mono';color:#aa9e96}
+.read-link{background:transparent;color:#e4b49b;border:0;border-bottom:1px solid #b77e63;padding:4px 0;font:11px 'DM Mono';white-space:nowrap}
+.read-link:hover{color:#fff;transform:none}
+.article-card:hover .article-art{filter:brightness(1.12);transform:translateY(-2px);transition:.2s}
+.feed-end{display:flex;justify-content:space-between;padding:22px 0;font:10px 'DM Mono';letter-spacing:1.4px;color:#b6a59a}
+.side{gap:16px;position:sticky;top:18px}
+.side .panel{background:#303033;color:#e6e3df;border:2px solid #111;box-shadow:6px 6px 0 #171719;padding:19px}
+.side h3{color:#eee;font-size:18px;letter-spacing:-.3px;margin:8px 0}
+.side p{color:#bcb8b5;font-size:12px}
+.side .panelhead{border-color:#555457}
+.side .status{border-color:#555457;color:#e3dfdc}
+.side .status strong{color:#f0ece8}
+.side .primary{background:#a4a59a;color:#151515}
+.side .secondary{background:#39393d;color:#eee;border-color:#777}
+.side .newsletter{background:#29292c;border-color:#111}
+.side .newsletter h3{font-size:19px}
+.side .newsletter .bigbtn{background:#a4a59a;color:#111}
+.side .unsubscribe{color:#d0b9ad}
+.side-note{display:flex;gap:12px;align-items:center;padding:4px 3px;color:#d1c0b5}
+.side-note>span{font-weight:700;font-size:17px;background:#a4a59a;color:#171719;padding:7px}
+.side-note p{font:10px 'DM Mono';line-height:1.6;color:#d1c0b5;margin:0}
+.side-title{display:flex;justify-content:space-between;align-items:center}
+.side-dot{width:7px;height:7px;border-radius:50%;background:#bd8064;box-shadow:0 0 0 4px #bd806422}
+.article-reader{width:min(760px,100%);background:#303033;color:#eee;border-color:#111;max-height:90vh;padding:28px 34px}
+.article-reader .modalhead{border-color:#555;margin-bottom:20px}
+.article-reader .modalhead .eyebrow{color:#b6aaa2}
+.article-reader h2{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0 22px;color:#f2efeb}
+.reader-body{font-size:15px;line-height:1.85;color:#d0cbc7}
+.reader-body p{margin:0 0 17px}
+.reader-body h3{font-size:18px;color:#f0ece8;margin:25px 0 8px}
+.reader-body blockquote{border-left:3px solid #a68170;padding:5px 0 5px 16px;margin:22px 0;color:#d8b8a6;font-size:17px}
+.reader-actions{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #555;padding-top:18px;margin-top:25px}
+.reader-actions .secondary{color:#eee;background:#39393d;border-color:#777}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.feed-column{padding-right:0;border-right:0}.side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{grid-column:1/-1}}
+@media(max-width:560px){main{padding:26px 16px 60px}.masthead{align-items:flex-start}.issue-stamp{display:none}.article-card,.article-card.featured{grid-template-columns:104px minmax(0,1fr);gap:13px}.article-art,.featured .article-art{min-height:145px;padding:9px;font-size:8px}.article-art b{font-size:30px}.article-copy h3{font-size:17px}.article-copy p{font-size:12px}.article-foot{align-items:flex-start;flex-direction:column}.side{grid-template-columns:1fr}.article-reader{padding:20px}.reader-actions{flex-direction:column}.reader-actions button{width:100%!important}}
+
+
+/* Permanent inverted pointer: intentionally no on-page or keyboard off switch. */
+html, body, body * { cursor: none !important; }
+#invertedPointer{
+  position:fixed;left:50vw;top:50vh;width:25px;height:32px;display:block;pointer-events:none;z-index:2147483647;
+  transform:translate(-2px,-2px);
+  background:linear-gradient(145deg,#e63946 0 42%,#f8f4e8 43% 58%,#16834a 59% 100%);
+  clip-path:polygon(0 0, 0 100%, 27% 72%, 48% 100%, 63% 93%, 42% 66%, 82% 63%);
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.85));
+}
+#invertedPointer:after{content:"✦";position:absolute;left:3px;top:2px;color:#fff7d6;font:10px Georgia,serif;text-shadow:0 0 3px #fff;transform:rotate(-12deg)}
+
+
+/* Paywall + always-visible sidebar chatbot */
+.paywall-column{border-right:1px solid #555457;padding-right:22px;min-height:620px;display:flex;align-items:flex-start}
+.paywall-panel{width:100%;min-height:560px;padding:clamp(25px,5vw,58px);background:#303033;border:2px solid #111;box-shadow:7px 7px 0 #111;color:#e8e3df;display:flex;flex-direction:column;justify-content:center}
+.paywall-mark{font:10px 'DM Mono';letter-spacing:1.8px;color:#c3a18d;border-bottom:1px solid #5a5552;padding-bottom:14px;margin-bottom:55px}
+.paywall-lock{font-size:44px;color:#c09a83;margin-bottom:18px}
+.paywall-panel h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-2px;margin:12px 0;color:#f1ece8;max-width:530px}
+.paywall-panel>p{font-size:14px;line-height:1.8;color:#c4bcb7;max-width:500px}
+.paywall-rule{height:1px;background:#5a5552;margin:30px 0 16px}
+.paywall-foot{display:flex;justify-content:space-between;gap:12px;font:10px 'DM Mono';letter-spacing:1px;color:#b6aaa2}
+.paywall-foot strong{color:#d9a78d}
+.paywall-button{margin-top:24px;padding:15px;background:#a4a59a;color:#151515;border:1px solid #111;font:700 12px 'DM Mono';letter-spacing:.7px}
+.paywall-note{font:10px 'DM Mono'!important;color:#a9a19d!important;margin-top:12px!important}
+.chatbot-side-panel{order:-1}
+.side-chat-preview{background:#29292c;border:1px solid #555;padding:11px;margin:12px 0 10px;min-height:42px;max-height:150px;overflow:auto;font:10px 'DM Mono';color:#c5beb9;line-height:1.5}.side-chat-line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #4a4849}.side-chat-line:last-child{border-bottom:0}.side-chat-line b{white-space:nowrap;color:#a4c3a4;font-size:9px}
+.side-quick{margin-top:8px}
+.side-quick button{background:#3b3b3f;color:#eee;border-color:#777;min-height:44px}
+.side-quick button:hover{background:#51484a}
+.side-quick button:active{transform:none}
+.article-reader{display:none!important}
+@media(max-width:850px){.paywall-column{border-right:0;padding-right:0;min-height:0}.paywall-panel{min-height:430px}.side{grid-template-columns:1fr}}
+
+/* FULL ANALOGUE-HORROR BROADCAST THEME — restrained motion, readable contrast. */
+:root{--ink:#c7d0bd;--paper:#090d0b;--acid:#9aa985;--pink:#a35d58;--blue:#71847a;--line:#39443c;--muted:#849084;color-scheme:dark}
+html{background:#070a08}
+body{background:radial-gradient(ellipse at 50% 18%,#1c2821 0%,#0b100d 48%,#050706 100%)!important;color:#c7d0bd!important;font-family:'DM Mono',monospace!important;letter-spacing:.1px;}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50000;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(180,210,180,.035) 4px,transparent 5px),linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%,transparent 88%,rgba(0,0,0,.2));opacity:.58}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49999;box-shadow:inset 0 0 150px 35px #000;}
+.topbar{background:#0c120e!important;color:#c7d0bd!important;border-bottom:1px solid #667260!important;box-shadow:0 4px 24px #000}
+.brand span,.tag{background:#8b9b79!important;color:#08100b!important;letter-spacing:1px}
+.topmeta,.eyebrow,.micro,.byline,.article-meta,.reader-meta{color:#91a08e!important}
+h1,h2,h3,.post h2,.side h3{font-family:'DM Mono',monospace!important;color:#d2d9c8!important;text-shadow:0 0 12px #9bb38a22;letter-spacing:-.7px}
+.intro,.post p,.post ul,.side p{color:#aab5a5!important}
+.panel,.modal,.paywall-panel{background:linear-gradient(145deg,#121a15,#0b100d)!important;color:#c7d0bd!important;border:1px solid #53604f!important;box-shadow:0 0 0 1px #030504,5px 7px 22px #000!important}
+.panelhead,.modalhead,.status{border-color:#39463b!important}
+.newsletter,.chatbox,.side-chat-preview{background:#080d0a!important;border:1px solid #3b493d!important;color:#c7d0bd!important}
+.primary,.bigbtn,.paywall-button{background:#8c9b78!important;color:#071009!important;border:1px solid #b0bd9e!important;box-shadow:0 0 12px #8c9b7822!important}
+.secondary,.quick button{background:#111a14!important;color:#c7d0bd!important;border:1px solid #5b6b59!important}
+.quick button:hover,.secondary:hover{background:#1b2a20!important}
+.bubble.bot{background:#111b14!important;color:#c7d0bd!important;border-color:#52624f!important}
+.bubble.user{background:#78876a!important;color:#071009!important}
+.progress{background:#202b22!important}.progress span{background:#a2b38c!important}
+.unsubscribe{color:#aab59f!important}
+#adFirstGate{background:rgba(0,0,0,.94)!important}
+.ad-popup{background:linear-gradient(145deg,#090e0b,#151d17 70%,#070a08)!important;color:#d3ddce!important;border:1px solid #7d8c70!important;box-shadow:0 0 0 1px #000,0 0 28px #8ea47a25,0 16px 50px #000!important}
+.ad-popup-head{background:#050806!important;color:#a9bb98!important;border-color:#58684f!important}
+.ad-popup-close{position:relative!important;z-index:999999!important;pointer-events:auto!important;touch-action:manipulation;background:#101912!important;color:#d8e0d1!important;border-color:#718269!important}
+.ad-popup h3{color:#dce5d5!important;text-shadow:0 0 16px #b1c99b33!important}
+.ad-popup p{color:#b4c0ae!important}
+.ad-gif{background:radial-gradient(ellipse at center,#354638 0%,#111a14 56%,#050806 100%)!important;border-color:#65765c!important}
+.ad-gif .ad-word{color:#c7d7b9!important;text-shadow:0 0 15px #b6d39a66!important}
+.ad-popup-cta{background:#182319!important;color:#dce5d5!important;border-color:#77896a!important}
+#invertedPointer{background:linear-gradient(145deg,#cbd8bd 0 44%,#4d6250 45% 100%)!important;border-color:#dce8d2!important}
+#radioToggle{position:fixed;right:16px;bottom:16px;z-index:2147483001;display:flex;align-items:center;gap:9px;padding:11px 13px;background:#080e0a;color:#c7d6bd;border:1px solid #829475;box-shadow:0 0 18px #8da77a22;font:10px 'DM Mono';letter-spacing:1px;cursor:pointer}
+#radioToggle .radio-led{width:8px;height:8px;border-radius:50%;background:#64715d;box-shadow:0 0 0 3px #64715d22}
+#radioToggle[aria-pressed="true"] .radio-led{background:#b2c89b;box-shadow:0 0 8px #b2c89b}
+#radioToggle[aria-pressed="true"]{color:#e1ead8;border-color:#b1c59b}
+.toast{background:#101a13!important;color:#d4dfcb!important;border:1px solid #596b52}
+@media(prefers-reduced-motion:reduce){body:before{opacity:.25}}
+
+
+
+/* Arabic horror-story ad overlays: unsettling dossier aesthetic, restrained motion. */
+#adPopupLayer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
+#adFirstGate{position:fixed;inset:0;background:rgba(8,8,12,.86);z-index:2147482999;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+#adFirstGate[hidden]{display:none}
+.ad-popup{position:absolute;width:min(520px,calc(100vw - 28px));height:210px;overflow:auto;aspect-ratio:2.1/1;background:linear-gradient(145deg,#171719,#292326 70%,#171719);color:#e7dfd8;border:1px solid #795b55;box-shadow:0 0 0 1px #090909,0 14px 45px #000b;pointer-events:auto;animation:adAppear .35s ease-out;font-family:'Space Grotesk',sans-serif}
+.ad-popup-head{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:#100f11;color:#c69b8e;border-bottom:1px solid #634640;font:9px 'DM Mono';letter-spacing:1px}
+.ad-popup-close{position:relative!important;z-index:999999!important;pointer-events:auto!important;touch-action:manipulation;width:27px;height:25px;background:#302729;color:#eee;border:1px solid #8a625b;font-size:19px;line-height:1;padding:0;cursor:pointer}
+.ad-popup-close:hover{background:#65413e;transform:none}
+.ad-popup-content{padding:15px}
+.ad-popup-kicker{font:9px 'DM Mono';letter-spacing:1px;color:#b78c80;font-weight:700}
+.ad-popup h3{font-size:23px;line-height:1.2;letter-spacing:-.5px;margin:12px 0;color:#eee2d9;text-shadow:0 0 14px #8e514433}
+.ad-popup p{font-size:12px;line-height:1.8;margin:8px 0 13px;color:#c2b6b0}
+.ad-gif{height:112px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#493638 0%,#211c20 58%,#111 100%);color:#c8a49a;border:1px solid #674b48;margin:12px 0;}
+.ad-gif:before,.ad-gif:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#d4b9ad0a 6px 7px);pointer-events:none}
+.ad-gif .orbit{position:absolute;width:76px;height:76px;border:1px solid #a47c7066;border-radius:50%;box-shadow:0 0 24px #a47c7022;animation:adPulse 5s ease-in-out infinite}
+.ad-gif .ad-word{position:relative;z-index:1;font:18px 'DM Mono';letter-spacing:2px;color:#d5b7aa;text-shadow:0 0 16px #c18d7d66;animation:adFlicker 7s ease-in-out infinite}
+.ad-gif.g2,.ad-gif.g3{background:radial-gradient(ellipse at 70% 40%,#493136,#171619 70%)}
+.ad-popup-cta{display:block;width:100%;padding:11px;background:#302629;color:#e5d3cb;border:1px solid #89665d;font:700 10px 'DM Mono';letter-spacing:.5px}
+.ad-popup-foot{font:8px 'DM Mono';color:#927b74;margin-top:10px;text-align:left;direction:ltr}
+@keyframes adAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adPulse{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.04);opacity:.9}}
+@keyframes adFlicker{0%,94%,100%{opacity:1}95%{opacity:.55}96%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.ad-popup,.ad-gif,.ad-gif *{animation:none!important}}
+
+
+/* Global low-light treatment; interactive overlays and pointer remain visible. */
+html::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.10);pointer-events:none;z-index:2147482000}
+</style>
+
+<style>
+#rageAds{position:fixed;inset:0;z-index:90000;pointer-events:none}
+.rage-ad{position:fixed;width:min(310px,calc(100vw - 28px));background:linear-gradient(135deg,#fff500,#ff55b8 55%,#45e8ff);border:3px solid #111;box-shadow:8px 8px 0 #111;padding:16px;color:#111;pointer-events:auto;animation:adPop .22s ease-out;overflow:hidden}
+.rage-ad h3{font-size:22px;line-height:1;margin:8px 24px 8px 0}
+.rage-ad p{font-size:12px;line-height:1.4;margin:0 0 12px}
+.rage-ad .ad-close{position:absolute;right:6px;top:5px;background:#111;color:#fff;width:28px;height:28px;font-size:20px;line-height:1}
+.rage-ad .ad-label{font:10px 'DM Mono';letter-spacing:1px;background:#111;color:#fff;padding:4px 6px;display:inline-block}
+.rage-ad .ad-cta{background:#fff;border:2px solid #111;padding:8px 10px;font-size:11px}
+@keyframes adPop{from{transform:scale(.75) rotate(-2deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#invertedPointer{width:22px!important;height:30px!important;background:#111!important;clip-path:polygon(0 0,0 100%,29% 75%,48% 100%,62% 93%,43% 69%,80% 65%)!important;border:1px solid #fff!important;border-radius:0!important;filter:drop-shadow(1px 1px 1px #fff)}
+
+/* Readability lift: retain analogue-horror mood without crushing text contrast. */
+:root{--ink:#e0e8d9;--muted:#b2beb0;--line:#596658}
+body{background:radial-gradient(ellipse at 50% 18%,#2b3b30 0%,#151e18 52%,#0d120f 100%)!important;color:#e0e8d9!important}
+.intro,.post p,.post ul,.side p,.paywall-note,.article-meta,.reader-meta{color:#c5d0c2!important}
+h1,h2,h3,.post h2,.side h3{color:#edf2e8!important}
+.panel,.modal,.paywall-panel{background:linear-gradient(145deg,#1b261e,#111914)!important;border-color:#687864!important}
+.newsletter,.chatbox,.side-chat-preview{background:#111a14!important;color:#e0e8d9!important}
+.topmeta,.eyebrow,.micro,.byline,.article-meta,.reader-meta{color:#b6c5b2!important}
+body:before{opacity:.30!important}
+html::after{background:rgba(0,0,0,.10)!important}
+</style>
+
+<style id="high-readability-brightness">
+:root { --paper:#fffdf7; --ink:#101010; --muted:#4c4a45; --line:#c9c5bb; }
+html { background:#fffdf7 !important; }
+body { background:#fffdf7 !important; color:#101010 !important; filter:none !important; opacity:1 !important; }
+.topbar, .panel, .card, .article-card, .sidebar, .modal { background-color:#ffffff !important; }
+p, li, .intro, .article-excerpt, .sidebar p, .chat-sub { color:#252525 !important; }
+.eyebrow, .topmeta, .article-meta, small { color:#49463f !important; }
+h1,h2,h3,strong { color:#101010; }
+.ad-popup { background:#fffdf7 !important; color:#17130e !important; border:3px solid #17130e !important; box-shadow:0 12px 38px rgba(0,0,0,.35) !important; }
+.ad-popup h3,.ad-popup p,.ad-popup .ad-popup-kicker,.ad-popup .ad-popup-foot { color:#17130e !important; }
+.ad-popup-generated { color:#17130e !important; }
+</style>
+
+
+<style id="readability-and-chatbot-upgrade">
+:root {
+  --paper:#fffdf8 !important;
+  --ink:#171717 !important;
+  --muted:#45433f !important;
+  --line:#c9c5bb !important;
+  --accent:#b72d37 !important;
+}
+html, body { background:#fffdf8 !important; color:#171717 !important; filter:none !important; opacity:1 !important; }
+body { font-size:16px !important; line-height:1.65 !important; }
+main, .article-column, .side, .panel, .card, .modal, .article-reader {
+  opacity:1 !important;
+}
+p, li, .article-excerpt, .side-note p, .chat-sub, .micro {
+  color:#33312d !important;
+  line-height:1.65 !important;
+}
+h1,h2,h3,h4,strong,.eyebrow,.article-title { color:#171717 !important; }
+.panel, .card, .modal, .article-card, .chatbot-side-panel {
+  background:#fff !important;
+  border-color:#c9c5bb !important;
+  box-shadow:0 5px 22px rgba(31,25,18,.07) !important;
+}
+button, input, textarea, select { font:inherit; }
+button { font-weight:700; }
+.chatbot-side-panel { border-top:4px solid #b72d37 !important; padding:22px !important; }
+.chatbot-side-panel h3 { font-size:22px !important; margin:8px 0 !important; }
+.chatbot-side-panel .side-title { color:#4a4741 !important; }
+.side-chat-preview {
+  min-height:90px !important; max-height:190px !important; overflow:auto !important;
+  background:#f4f2ed !important; border:1px solid #d4d0c7 !important;
+  border-radius:12px !important; padding:12px !important; color:#25231f !important;
+}
+.side-chat-greeting { color:#33312d !important; font-weight:600 !important; }
+.side-chat-line {
+  display:flex !important; flex-direction:column !important; gap:5px !important;
+  padding:9px 10px !important; margin:7px 0 !important; background:#fff !important;
+  border:1px solid #d5d0c7 !important; border-radius:9px !important;
+  color:#222 !important; font-size:13px !important;
+}
+.side-chat-line b { color:#28734b !important; font-size:10px !important; letter-spacing:.5px; }
+.side-quick { display:grid !important; gap:9px !important; margin-top:14px !important; }
+.side-quick button, #quickReplies button {
+  width:100% !important; text-align:left !important; white-space:normal !important;
+  padding:12px 14px !important; border:1px solid #bdb8ae !important;
+  border-radius:9px !important; background:#f8f6f1 !important; color:#191816 !important;
+  line-height:1.45 !important; cursor:pointer !important;
+}
+.side-quick button:hover, #quickReplies button:hover {
+  background:#f3e5e4 !important; border-color:#b72d37 !important;
+}
+.chatbox {
+  background:#f5f3ef !important; border:1px solid #d1ccc2 !important;
+  border-radius:12px !important; min-height:180px !important; max-height:340px !important;
+  padding:14px !important;
+}
+.bubble { font-size:14px !important; line-height:1.55 !important; padding:11px 14px !important; border-radius:13px !important; }
+.bubble.bot { background:#fff !important; color:#222 !important; border:1px solid #d1ccc2 !important; }
+.bubble.user { background:#f7e5e5 !important; color:#251819 !important; border:1px solid #d9b7b8 !important; }
+.seen { color:#28734b !important; font-size:10px !important; font-weight:700 !important; }
+.chat-intro { background:#f8f6f1 !important; border-left:3px solid #b72d37 !important; padding:10px 14px !important; }
+#humanChatInput { background:#fff !important; color:#171717 !important; border:1px solid #aaa49a !important; border-radius:8px !important; }
+#humanChatInput::placeholder { color:#68635b !important; }
+.ad-popup { box-shadow:0 12px 38px rgba(0,0,0,.32) !important; direction:ltr !important; text-align:left !important; }
+.ad-popup-head,.ad-popup-content { direction:ltr !important; text-align:left !important; }
+.ad-popup-foot { direction:ltr !important; text-align:left !important; }
+@media (max-width:700px) {
+  body { font-size:15px !important; }
+  .chatbot-side-panel { padding:16px !important; }
+  .side-quick button, #quickReplies button { font-size:13px !important; }
+}
+</style>
+
+<style id="restored-yellow-red-theme">\n/* Restored animated red-to-yellow visual theme. Deliberately slow color movement,
+   not rapid strobing, to keep the page more comfortable and accessible. */
+@keyframes redYellowWash {
+  0%,100% { background-color:#681b1b; }
+  50% { background-color:#b79a20; }
+}
+@keyframes redYellowSurface {
+  0%,100% { background-color:#482323; border-color:#2a1111; }
+  50% { background-color:#66551c; border-color:#342b10; }
+}
+@keyframes redYellowLightSurface {
+  0%,100% { background-color:#71302a; border-color:#3b1714; }
+  50% { background-color:#8b741e; border-color:#51420f; }
+}
+body {
+  background-color:#681b1b !important;
+  color:#fff8e7 !important;
+  animation:redYellowWash 14s ease-in-out infinite !important;
+  transition:none !important;
+}
+.topbar,.panel,.modal,.chatbox {
+  color:#fff8e7 !important;
+  animation:redYellowSurface 14s ease-in-out infinite;
+}
+.newsletter,.article-preview {
+  color:#fff8e7 !important;
+  animation:redYellowLightSurface 14s ease-in-out infinite;
+}
+.paywall-article {
+  color:#fff8e7 !important;
+  animation:redYellowSurface 14s ease-in-out infinite;
+}
+.paywall-article h2,.article-deck,.article-preview p,.paywall-lock,
+.article-meta,.side p,.post p,.post ul,.intro,.newsletter p,
+.newsletter .checkrow,.byline,.eyebrow,.status,.micro {
+  color:#fff3d6 !important;
+}
+.brand span,.tag,.bigbtn,.primary,.paywall-button,.human,.pinkbtn {
+  background:#f1cf55 !important;
+  color:#301515 !important;
+  border-color:#3b1714 !important;
+}
+.secondary,.quick button,.modal .alertactions button:last-child {
+  background:#612a24 !important;
+  color:#fff3d6 !important;
+  border-color:#e0b75b !important;
+}
+.progress { background:#4a3022 !important; }
+.progress span { background:#f1cf55 !important; }
+.newsletter input,.toggleline,.status,.panelhead,.modalhead { border-color:#b98c43 !important; }
+.article-preview:after {
+  background:linear-gradient(#71302a00,#71302a 45%) !important;
+  color:#fff3d6 !important;
+}
+.locked-copy { color:#fff3d6 !important; }
+.toast { background:#f1cf55 !important; color:#301515 !important; }
+@media (prefers-reduced-motion:reduce) {
+  body,.topbar,.panel,.modal,.chatbox,.newsletter,.article-preview,.paywall-article {
+    animation:none !important;
+  }
+  body { background:#681b1b !important; }
+  .topbar,.panel,.modal,.chatbox { background:#482323 !important; }
+  .newsletter,.article-preview,.paywall-article { background:#71302a !important; }
+}
+
+
+\n</style>\n
+<style id="yellow-red-readable-finish">
+body { color:#fff8e7 !important; }
+p,li,.intro,.article-excerpt,.side p,.post p,.post ul,.article-meta,.byline,.micro,.eyebrow,.status {
+ color:#fff3d6 !important; line-height:1.65 !important;
+}
+.topbar,.panel,.modal,.chatbox,.newsletter,.article-preview,.paywall-article {
+ opacity:1 !important;
+}
+.ad-popup { background:#482323 !important; color:#fff8e7 !important; border:2px solid #f1cf55 !important; }
+.ad-popup-head { background:#301515 !important; color:#ffe9a8 !important; border-bottom:1px solid #b98c43 !important; }
+.ad-popup h3,.ad-popup p,.ad-popup-kicker,.ad-popup-foot { color:#fff3d6 !important; }
+.ad-popup-generated { background:#f1cf55 !important; color:#301515 !important; border-color:#b98c43 !important; }
+.ad-popup-cta { background:#f1cf55 !important; color:#301515 !important; border:1px solid #3b1714 !important; }
+.ad-popup-close { background:#612a24 !important; color:#fff3d6 !important; border-color:#e0b75b !important; }
+</style>
+\n
+<style id="ad-layer-click-fix">
+#adPopupLayer { pointer-events:none !important; }
+#adPopupLayer .ad-popup { pointer-events:auto !important; }
+#adPopupLayer .ad-popup-close,
+#adPopupLayer .ad-popup-cta { pointer-events:auto !important; cursor:pointer !important; position:relative !important; z-index:2 !important; }
+#adPopupLayer .ad-popup-close { display:inline-flex !important; align-items:center !important; justify-content:center !important; }
+#adPopupLayer .ad-popup { direction:ltr !important; text-align:left !important; }
+#adPopupLayer .ad-popup-content { direction:ltr !important; text-align:left !important; }
+</style>
+
+
+<style id="individual-ad-close-and-layer">
+#adPopupLayer { pointer-events:none !important; }
+#adPopupLayer .ad-popup { pointer-events:auto !important; }
+#adPopupLayer .ad-popup-close,
+#adPopupLayer .ad-popup-cta { pointer-events:auto !important; cursor:pointer !important; position:relative !important; z-index:3 !important; }
+#adPopupLayer .ad-popup-close { display:inline-flex !important; align-items:center !important; justify-content:center !important; }
+</style>
+
+
+<style id="ragebait-layout-friction">
+/* Deliberately awkward proportions, without sacrificing text legibility. */
+@media (min-width: 760px) {
+  .layout, .main-layout, .content-grid { column-gap: 13px !important; }
+}
+.article-card, .story-card { min-height: 245px; }
+.article-card .article-image, .story-card .article-image { aspect-ratio: 5 / 4 !important; }
+.ad-popup { box-sizing:border-box; }
+.ad-popup-content { overflow-wrap:anywhere; }
+</style>
+
+<style id="full-cookie-consent-css">
+.legal-gate{position:fixed;inset:0;z-index:5500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,14,24,.88);font-family:Arial,Helvetica,sans-serif;color:#17263c}
+.legal-card{width:min(820px,100%);max-height:min(92vh,900px);overflow:auto;background:#f7f9fc;border:2px solid #243c5a;box-shadow:0 18px 65px #0009;padding:clamp(18px,3vw,32px)}
+.legal-topline{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:2px solid #cbd5e1;padding-bottom:13px;font:10px 'DM Mono',monospace;letter-spacing:1.2px;color:#425a78}
+.legal-card h2{font-size:clamp(23px,4vw,34px);line-height:1.15;margin:20px 0 8px;color:#17263c}
+.legal-subtitle{font-size:13px;line-height:1.6;color:#526174;margin:0 0 18px}
+.legal-progress{height:8px;background:#d9e1eb;margin:16px 0 8px;overflow:hidden}.legal-progress span{display:block;height:100%;width:0;background:#24466b;transition:width .2s}
+.legal-page{min-height:210px;background:#fff;border:1px solid #cbd5e1;padding:22px;margin:14px 0;color:#26364b}
+.legal-page h3{font-size:18px;margin:0 0 12px}.legal-page p{font-size:14px;line-height:1.8;margin:0 0 11px}.legal-page .legal-small{font-size:11px;color:#64748b;letter-spacing:.3px}
+.legal-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.legal-actions button{padding:12px 16px;border:1px solid #243c5a;background:#24466b;color:white;font-size:12px;min-height:42px}
+.legal-actions button:disabled{opacity:.45;cursor:not-allowed}
+.legal-actions .legal-back{background:#fff;color:#243c5a}
+.legal-timer{font:12px 'DM Mono',monospace;color:#334b68;background:#e7edf5;padding:10px 12px}
+.legal-message{min-height:24px;margin:10px 0 0;font-size:12px;font-weight:700;color:#9b2c22}
+.legal-checkline{display:flex;align-items:flex-start;gap:10px;padding:15px 0;border-top:1px solid #cbd5e1;font-size:13px;line-height:1.6;color:#26364b}
+.legal-checkline input{width:18px;height:18px;flex:0 0 auto;margin-top:1px;accent-color:#24466b}
+.legal-gate.privacy-mode .legal-card{background:#f4faf8;border-color:#1f6659}
+.legal-gate.privacy-mode .legal-topline{color:#1f6659;border-color:#c3ded5}
+.legal-gate.privacy-mode .legal-progress span{background:#1f7665}
+.legal-gate.privacy-mode .legal-page{background:#fff;border-color:#c3ded5}
+.legal-gate.privacy-mode .legal-actions button{background:#1f6659;border-color:#174d44}
+.legal-gate.privacy-mode .legal-actions .legal-back{background:#fff;color:#1f6659;border-color:#1f6659}
+@media(max-width:600px){.legal-gate{padding:8px}.legal-card{max-height:96vh;padding:16px}.legal-page{min-height:240px;padding:16px}.legal-actions{align-items:stretch}.legal-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.legal-progress span{transition:none}}
+
+
+</style>
+</head>
+<body>
+<div class="legal-gate" id="legalGate" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+ <div class="legal-card">
+  <div class="legal-topline"><span id="legalKicker">CAMPUS BULLETIN / TERMS OF USE</span><span>DEMONSTRATION AGREEMENT</span></div>
+  <h2 id="legalTitle">Terms and Conditions</h2>
+  <p class="legal-subtitle" id="legalSubtitle">Review the ten-page agreement. A reading period applies before acknowledgement.</p>
+  <div class="legal-progress"><span id="legalProgressBar"></span></div>
+  <div class="legal-topline" style="border:0;padding:0"><span id="legalPageCount">PAGE 1 OF 10</span><span class="legal-timer" id="legalTimer">Reading period: 30 seconds</span></div>
+  <section class="legal-page" id="legalPage" aria-live="polite"></section>
+  <p class="legal-message" id="legalMessage" aria-live="assertive"></p>
+  <div class="legal-actions">
+   <button class="legal-back" id="legalPrevious" type="button" disabled>PREVIOUS PAGE</button>
+   <button id="legalNext" type="button">NEXT PAGE</button>
+   <button id="legalRead" type="button" style="display:none">I HAVE READ THIS DOCUMENT</button>
+  </div>
+  <div id="legalAgreement" style="display:none;margin-top:18px">
+   <label class="legal-checkline"><input type="checkbox" id="legalAgree"><span id="legalAgreeText">I agree to the Terms and Conditions for this demonstration.</span></label>
+   <button id="legalAgreeButton" type="button" disabled style="width:100%;padding:14px;background:#24466b;color:#fff;border:1px solid #243c5a;font-weight:700">AGREE AND CONTINUE</button>
+  </div>
+  <p style="font:10px 'DM Mono',monospace;line-height:1.6;color:#64748b;margin:16px 0 0">SIMULATED CONSENT FLOW · NO COOKIES ARE SET AND NO PERSONAL DATA IS COLLECTED.</p>
+ </div>
+</div>
+<header class="topbar"><div class="brand"><span>CB</span> CAMPUS BULLETIN</div><div class="topmeta">Your inbox's least favourite website · Est. yesterday</div></header>
+<main>
+ <div class="eyebrow">CAMPUS BULLETIN / THE STUDENT EDITION</div>
+ <div class="masthead">
+  <div><h1>Stories from <em>campus.</em></h1><p class="intro">Useful updates, questionable opinions, and things you did not ask to be emailed about.</p></div>
+  <div class="issue-stamp">VOL. 04<br>ISSUE 019<br><span>EST. YESTERDAY</span></div>
+ </div>
+ <div class="layout">
+  <section class="feed-column paywall-column" aria-label="Subscriber-only articles">
+   <div class="paywall-panel">
+    <div class="paywall-mark">CB / MEMBERS ACCESS</div>
+    <div class="paywall-lock" aria-hidden="true">▣</div>
+    <div class="eyebrow">THE EDITION IS LOCKED</div>
+    <h2>Stories are reserved for members.</h2>
+    <p>The complete campus edition is currently behind our very exclusive paywall. Article titles, previews, and reading links are unavailable until access is granted.</p>
+    <div class="paywall-rule"></div>
+    <div class="paywall-foot"><span>ACCESS STATUS</span><strong>NOT SUBSCRIBED</strong></div>
+    <button class="paywall-button" id="paywallButton" type="button">CHECK MEMBERSHIP STATUS</button>
+    <p class="paywall-note" id="paywallNote" aria-live="polite">No membership options are available in this demonstration.</p>
+   </div>
+  </section>
+  <aside class="side">
+   <div class="panel chatbot-side-panel">
+    <div class="side-title"><span class="eyebrow">NEED ASSISTANCE?</span><span class="side-dot"></span></div>
+    <h3>Talk with HelpBot™</h3>
+    <p>Pick a quick question below. HelpBot confirms receipt; choose “Talk to a human” for a reply.</p>
+    <div class="side-chat-preview" id="sideChatPreview" aria-live="polite"><span class="side-chat-greeting">● HelpBot™ online · Typical response: instantly seen</span></div>
+    <div class="quick side-quick" id="sideQuickReplies">
+     <button type="button" data-side-reply="Can you help me with something?">1. Can you help me with something?</button>
+     <button type="button" data-side-reply="Why is this website so confusing?">2. Why is this website so confusing?</button>
+     <button type="button" data-side-reply="Talk to a human." data-human="true">3. Talk to a human.</button>
+    </div>
+   </div>
+   <div class="panel time-spent-panel">
+    <div class="side-title"><span class="eyebrow">TIME ON THIS WEBSITE</span><span class="side-dot"></span></div>
+    <h3 id="timeSpent" class="time-spent-value">00:00:00</h3>
+    <p>Total time spent here, including previous visits on this browser.</p>
+    <div class="status"><span>SESSION TRACKER</span><strong>ACTIVE</strong></div>
+   </div>
+   <div class="side-note"><span>CB</span><p>Independent campus journalism.<br>Mostly independent. Very campus.</p></div>
+  </aside>
+ </div>
+</main>
+<!-- Article reader -->
+<div class="overlay" id="articleOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle" style="z-index:8">
+ <div class="modal article-reader">
+  <div class="modalhead"><span class="eyebrow">CAMPUS BULLETIN / FULL STORY</span><button class="x" id="readerClose" aria-label="Close article">×</button></div>
+  <div class="reader-meta" id="readerMeta"></div><h2 id="readerTitle"></h2><div class="reader-body" id="readerBody"></div>
+  <div class="reader-actions"><button class="secondary" id="readerBack">BACK TO ALL STORIES</button><button class="primary" id="readerNext" style="width:auto;margin:0">NEXT STORY ↗</button></div>
+ </div>
+</div>
+
+<!-- Cookie modal -->
+<div class="overlay" id="cookieOverlay" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+ <div class="modal"><div class="modalhead"><h2 id="cookieTitle">Cookie Settings 🍪</h2><button class="x" data-close="cookieOverlay" aria-label="Close">×</button></div>
+ <p style="font-size:12px;color:#555;line-height:1.5">We value your privacy almost as much as we value knowing what you had for breakfast. Toggle off the nonsense.</p>
+ <div id="toggles"></div>
+ <div class="modalfoot"><span class="micro">Your choices affect this demonstration only; no browser cookies are set.</span><button class="primary" style="width:auto;margin:0" id="saveCookies">SAVE MY SANITY</button></div>
+ </div>
+</div>
+<!-- Alert modal -->
+<div class="overlay" id="alertOverlay" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+ <div class="modal"><div class="modalhead"><span class="alertnum" id="alertNum">INTERRUPTION 01 / 03</span><button class="x" data-close="alertOverlay" aria-label="Close">×</button></div>
+ <h2 id="alertTitle">Wait! Are you sure?</h2><p class="alertcopy" id="alertCopy">You are about to make a decision without consulting our completely unnecessary preferences team.</p>
+ <div class="alertactions"><button id="stayBtn">Close</button><button id="closeBtn">Stay</button></div>
+ </div>
+</div>
+<!-- Chat modal -->
+<div class="overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+ <div class="modal"><div class="modalhead"><h2 id="chatTitle">HelpBot™ Support</h2><button class="x" data-close="chatOverlay" aria-label="Close">×</button></div>
+ <div class="chat-intro">
+  <p class="chat-lead">Welcome to support. Choose a quick message, or connect to a human representative.</p>
+  <p class="chat-sub">Quick messages are logged as seen. The human support window lets you send a message and receive a confirmation.</p>
+ </div>
+ <div class="chatbox" id="chatbox" aria-live="polite">
+  <div class="message-wrap bot-wrap"><div class="bubble bot">Hello! I’m HelpBot™. Choose a quick message below, or open human support if you need a response.</div><div class="seen">✓✓ Seen</div></div>
+ </div>
+ <div class="typing" id="typing">MESSAGE SEEN...</div>
+ <p class="micro" style="margin:12px 0 8px">PRE-APPROVED MESSAGES · SEND AS MANY TIMES AS YOU LIKE</p>
+ <div class="quick" id="quickReplies">
+  <button data-reply="Can you help me with something?">1. Can you help me with something?</button>
+  <button data-reply="Why is this website so confusing?">2. Why is this website so confusing?</button>
+  <button data-reply="Talk to a human." data-human="true">3. Talk to a human.</button>
+ </div>
+ </div>
+</div>
+<!-- Human chat window -->
+<div class="overlay" id="humanChatOverlay" role="dialog" aria-modal="true" aria-labelledby="humanChatTitle" style="z-index:20">
+ <div class="modal">
+  <div class="modalhead"><h2 id="humanChatTitle">Human Support Chat</h2><button class="x" id="humanChatClose" aria-label="Close">×</button></div>
+  <div class="chat-intro"><p class="chat-lead">You are now in the human support demo.</p><p class="chat-sub">Send a message below. The demo representative will echo it back as confirmation.</p></div>
+  <div class="chatbox" id="humanChatbox" aria-live="polite">
+   <div class="message-wrap bot-wrap"><div class="bubble bot">Hello. How can I help you today?</div><div class="seen">✓✓ Seen</div></div>
+  </div>
+  <form id="humanChatForm" style="display:flex;gap:8px;margin-top:12px">
+   <input id="humanChatInput" type="text" autocomplete="off" placeholder="Type your message..." aria-label="Type your message" style="flex:1;min-width:0;border:1px solid var(--line);padding:12px;font-size:13px">
+   <button class="primary" type="submit" style="width:auto;margin:0">SEND</button>
+  </form>
+ </div>
+</div>
+<!-- Final -->
+<div class="overlay" id="finalOverlay" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+ <div class="modal final" id="finalContent" style="display:block"><div class="checkmark">✓</div><h2 id="finalTitle">All Cleared & Unsubscribed!</h2><p>You escaped the cookie circus, survived the pop-up pyramid, and outsmarted HelpBot™. Your inbox is now gloriously quiet.</p><div class="tag" style="display:inline-block;margin-bottom:18px">INBOX PEACE RESTORED</div><br><button class="primary" id="resetBtn">RESET THE CHAOS ↻</button></div>
+</div>
+
+<div id="adFirstGate" hidden aria-hidden="true"></div>
+<div id="adPopupLayer" aria-live="polite" aria-label="Advertisement pop-ups"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+
+let cookiesDone=false, alertsDone=false, botDone=false, unsubDone=false, alertStep=0, chatStarted=false;
+const cookieItems=[
+ ['The “I Read Every Word” cookie','Remembers the one paragraph you skimmed.',true],
+ ['Midnight Snack Analytics','Tracks your snack-related academic decisions.',true],
+ ['Campus Pigeon Location Services','Shares your location with nearby pigeons.',true],
+ ['Newsletterception','Sends updates about updates about updates.',true],
+ ['Existential Consent','Asks if you consent to being asked again.',true]
+];
+$('toggles').innerHTML=cookieItems.map((c,i)=>`<div class="toggleline"><div><strong>${c[0]}</strong><small>${c[1]}</small></div><label class="switch"><input type="checkbox" checked aria-label="${c[0]}" id="cookie${i}"><span class="slider"></span></label></div>`).join('');
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function open(id){$(id).style.display='flex'}
+function close(id){$(id).style.display='none'}
+function update(){
+ let n=[cookiesDone,alertsDone,botDone,unsubDone].filter(Boolean).length;
+ if($('stepCount'))$('stepCount').textContent=n+' / 4';if($('progressBar'))$('progressBar').style.width=(n*25)+'%';
+ if($('cookieStatus'))$('cookieStatus').textContent=cookiesDone?'Saved ✓':'Unreviewed';
+ if($('popStatus'))$('popStatus').textContent=alertsDone?'0':'3';
+ if($('botStatus'))$('botStatus').textContent=botDone?'Escaped ✓':'Unhelpful';
+ if(n===4)open('finalOverlay');
+}
+if($('cookieOpen'))$('cookieOpen').onclick=()=>open('cookieOverlay');
+$('saveCookies').onclick=()=>{let on=cookieItems.filter((_,i)=>$('cookie'+i).checked).length;if(on===0){cookiesDone=true;close('cookieOverlay');toast('All nonsense toggles disabled. Delicious.');update()}else{toast(on+' nonsense toggle(s) still on. Turn them all off!')}};
+if($('keepBtn'))$('keepBtn').onclick=()=>{toast('Excellent! You have subscribed to 47 more emails.');open('cookieOverlay')};
+if($('unsubscribe'))$('unsubscribe').onclick=e=>{e.preventDefault();if(!cookiesDone){toast('Unsubscribe request received. Please review cookies first.');open('cookieOverlay');return}if(!alertsDone){alertStep=0;showAlert();return}if(!botDone){open('chatOverlay');return}finishUnsubscribe()};
+const alertTexts=[
+ ['Are you absolutely, positively sure?','Your inbox may experience a sudden and delightful absence of emails. Can you handle that?'],
+ ['One tiny thing…','If you leave, who will send you the weekly campus newsletter horoscope? It is mostly accurate.'],
+ ['FINAL FINAL CONFIRMATION','This is the last pop-up. (Legally, we are not allowed to promise that.)']
+];
+function showAlert(){let a=alertTexts[alertStep];$('alertNum').textContent=`INTERRUPTION 0${alertStep+1} / 03`;$('alertTitle').textContent=a[0];$('alertCopy').textContent=a[1];$('stayBtn').textContent=alertStep===2?'I AM FREE':'Close';$('closeBtn').textContent=alertStep===2?'Let me go':'Stay';open('alertOverlay')}
+$('stayBtn').onclick=()=>{toast('You chose… a button. Interesting.');};
+$('closeBtn').onclick=()=>{alertStep++;if(alertStep<3)showAlert();else{alertsDone=true;close('alertOverlay');toast('All three interruptions dismissed.');update()}};
+$('alertOverlay').querySelector('.x').onclick=()=>{close('alertOverlay');toast('Alert stack paused. You can continue when ready.');};
+if($('chatOpen'))$('chatOpen').onclick=()=>open('chatOverlay');
+function addBubble(txt,who){
+ let wrap=document.createElement('div');
+ wrap.className='message-wrap '+(who==='user'?'user-wrap':'bot-wrap');
+ let b=document.createElement('div');b.className='bubble '+who;b.textContent=txt;
+ let seen=document.createElement('div');seen.className='seen';seen.textContent='✓✓ Seen';
+ wrap.append(b,seen);$('chatbox').appendChild(wrap);$('chatbox').scrollTop=$('chatbox').scrollHeight;
+}
+function sendPrompt(msg,isHuman=false){
+ addBubble(msg,'user');
+ if(isHuman){
+  botDone=true;$('botStatus').textContent='Human chat opened';
+  update();
+  $('humanChatOverlay').style.display='flex';
+  setTimeout(()=>$('humanChatInput').focus(),80);
+ }
+ // Prompts 1 and 2 are deliberately marked as seen; HelpBot does not reply.
+}
+document.querySelectorAll('#quickReplies [data-reply]').forEach(b=>b.onclick=()=>sendPrompt(b.dataset.reply,b.dataset.human==='true'));
+$('humanChatClose').onclick=()=>close('humanChatOverlay');
+$('humanChatForm').onsubmit=e=>{
+ e.preventDefault();
+ const field=$('humanChatInput');
+ const msg=field.value.trim();
+ if(!msg)return;
+ addHumanBubble(msg,'user');
+ field.value='';
+ setTimeout(()=>addHumanBubble(msg,'bot'),350);
+};
+function addHumanBubble(txt,who){
+ const wrap=document.createElement('div');
+ wrap.className='message-wrap '+(who==='user'?'user-wrap':'bot-wrap');
+ const bubble=document.createElement('div');bubble.className='bubble '+(who==='user'?'user':'bot');bubble.textContent=txt;
+ const seen=document.createElement('div');seen.className='seen';seen.textContent='✓✓ Seen';
+ wrap.append(bubble,seen);$('humanChatbox').appendChild(wrap);$('humanChatbox').scrollTop=$('humanChatbox').scrollHeight;
+}
+$('chatOverlay').querySelector('.x').onclick=()=>close('chatOverlay');
+function finishUnsubscribe(){unsubDone=true;toast('Unsubscribed. The silence is beautiful.');update()}
+$('resetBtn').onclick=()=>{cookiesDone=alertsDone=botDone=unsubDone=false;alertStep=0;$('chatbox').innerHTML='<div class="message-wrap bot-wrap"><div class="bubble bot">Hello! I am HelpBot™. Select any approved message below.</div><div class="seen">✓✓ Seen</div></div>';$('humanChatbox').innerHTML='<div class="message-wrap bot-wrap"><div class="bubble bot">Hello. How can I help you today?</div><div class="seen">✓✓ Seen</div></div>';$('humanChatInput').value='';cookieItems.forEach((_,i)=>$('cookie'+i).checked=true);['cookieOverlay','alertOverlay','chatOverlay','humanChatOverlay','finalOverlay'].forEach(close);$('stepCount').textContent='0 / 4';$('progressBar').style.width='0';$('cookieStatus').textContent='Unreviewed';$('popStatus').textContent='3';$('botStatus').textContent='Unhelpful';toast('Chaos successfully reset. Welcome back.');};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){close(o.id)}}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay').forEach(o=>close(o.id))});
+
+
+
+// Editorial reading experience: four original campus stories.
+const stories={
+ library:{
+  meta:'STUDENT LIFE · CAMPUS ADMIN · 4 MIN READ',
+  title:'Library hours are getting an upgrade 📚',
+  body:`<p>Good news, students: the central library will stay open one hour later during exam season. From Monday, the doors will remain open until 9 PM, giving everyone a little more room to finish an assignment, revise one last chapter, or sit quietly with a book and a very serious cup of tea.</p>
+  <p>The change follows requests from students who said the current closing time arrived just as they were getting into a productive rhythm. The extended hours will run throughout the examination period and will be reviewed at the end of the term.</p>
+  <h3>What is changing?</h3><p>The library will remain open until 9 PM on weekdays. Additional charging points are being installed near the window seats, and one section on the upper floor will become a designated quiet zone.</p>
+  <p>The quiet zone is intended for focused study. Group discussions, video calls, and loud declarations that “this chapter is actually easy” should happen elsewhere.</p>
+  <blockquote>One extra hour can make a real difference — especially when the deadline is tomorrow.</blockquote>
+  <h3>A few things to remember</h3><p>Your student ID will still be required at entry. Borrowing and return deadlines remain unchanged, and the extended schedule does not apply to Sundays unless a separate notice is issued.</p>
+  <p>That is the whole announcement. No complicated registration, no new app, and no surprise quiz at the exit. Just a little more time to get things done.</p>`
+ },
+ canteen:{
+  meta:'CAMPUS CULTURE · MIRA SHAH · 3 MIN READ',
+  title:'The canteen menu has a new mystery item',
+  body:`<p>A new item has appeared on the campus canteen menu. It sits between the familiar sandwiches and the daily special, listed simply as “Chef’s Choice.” There is no description, no photograph, and — most confusingly — no confirmed price.</p>
+  <p>Students have developed several theories. Some believe it is a new snack. Others suspect it is a renamed version of something that has been on the menu for years. One student suggested it might be a test of our collective patience.</p>
+  <h3>We asked the important questions</h3><p>The canteen staff confirmed that the item is real, but said the final recipe is still being adjusted. They described it as “something different” and promised that the price would be displayed before it goes on sale.</p>
+  <p>Until then, the mystery remains. The canteen has asked students not to form a queue just to ask what the item is. The queue has, naturally, continued to form.</p>
+  <blockquote>At a campus canteen, curiosity is sometimes the most popular thing on the menu.</blockquote>
+  <p>We will update this story when the item gets a name, a price, or at least a photograph that gives us a clue.</p>`
+ },
+ wifi:{
+  meta:'TECH & SERVICES · TECH DESK · 5 MIN READ',
+  title:'Campus Wi-Fi gets an ambitious new login page',
+  body:`<p>The campus Wi-Fi portal is getting a redesign. The technology team says the new page will be clearer, faster, and easier to use across phones and laptops. The goal is to reduce login confusion and make connection status easier to understand.</p>
+  <p>The updated portal will show whether a device is connected, when a session is due to expire, and where to find help if a login fails. A simpler password-reset route is also planned.</p>
+  <h3>What students should expect</h3><p>The first time you connect after the update, you may be asked to sign in again using your existing student credentials. The team says no new account is required. If the page does not load, users should reconnect to the campus network and try again.</p>
+  <p>There is one request from the support team: please do not share your password with anyone claiming to be able to “boost” your connection. Official support will never need it.</p>
+  <blockquote>Better Wi-Fi is useful. Knowing which login page is real is even more useful.</blockquote>
+  <p>The rollout will happen in stages over the coming week. Notices will be posted if any building experiences a short interruption.</p>`
+ },
+ study:{
+  meta:'OPINION · THE EDITORIAL TEAM · 2 MIN READ',
+  title:'An honest guide to the “five-minute” study break',
+  body:`<p>Every student knows the five-minute study break. It begins with a reasonable decision: stand up, stretch, and give your brain a moment to reset. It ends when you discover that the desk has been reorganised, three messages have been answered, and an entirely new playlist has been created.</p>
+  <p>The problem is not taking a break. Short pauses can make a long study session feel more manageable. The problem is that the phrase “five minutes” has become more of a hopeful estimate than a unit of time.</p>
+  <h3>A more realistic approach</h3><p>Before stepping away, choose one small thing to do when you return. Write down the next question, leave the relevant page open, or note the paragraph where you stopped. It makes restarting less of a negotiation.</p>
+  <p>It can also help to decide what the break is for. A drink of water, a short walk, or a quick chat with a friend has a natural endpoint. Scrolling through an endless feed does not.</p>
+  <blockquote>A good break should help you return — not make returning feel like a separate assignment.</blockquote>
+  <p>And if the break lasts longer than planned? Start again with one small task. No dramatic promises required. The textbook will still be there.</p>`
+ }
+};
+const storyOrder=['library','canteen','wifi','study'];
+function openArticle(id){
+ // All editorial content is paywalled in this build; no story metadata or body is revealed.
+ toast('This edition is reserved for members.');return;
+ const story=stories[id];if(!story)return;
+ $('readerMeta').textContent=story.meta;
+ $('readerTitle').textContent=story.title;
+ $('readerBody').innerHTML=story.body;
+ $('readerNext').dataset.current=id;
+ open('articleOverlay');
+}
+document.querySelectorAll('[data-open-article]').forEach(btn=>{
+ btn.addEventListener('click',()=>openArticle(btn.dataset.openArticle));
+});
+document.querySelectorAll('.article-card').forEach(card=>{
+ card.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  openArticle(card.dataset.article);
+ });
+});
+function closeReader(){close('articleOverlay')}
+$('readerClose').onclick=closeReader;
+$('readerBack').onclick=closeReader;
+$('readerNext').onclick=()=>{
+ const current=$('readerNext').dataset.current||'library';
+ const next=storyOrder[(storyOrder.indexOf(current)+1)%storyOrder.length];
+ openArticle(next);
+};
+$('articleOverlay').addEventListener('click',e=>{if(e.target===$('articleOverlay'))closeReader()});
+// On a first-ever visit, take readers straight into the lead story; later visits start at the full story list.
+let firstVisit=true;
+try{firstVisit=!localStorage.getItem('cb_editorial_intro_seen');if(firstVisit)localStorage.setItem('cb_editorial_intro_seen','1')}catch(e){}
+// No article is opened automatically: the edition is paywalled.
+
+
+
+// Visible sidebar prompts remain available without opening or hiding the sidebar.
+document.querySelectorAll('#sideQuickReplies [data-side-reply]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const msg=btn.dataset.sideReply;
+  const line=document.createElement('div');
+  line.className='side-chat-line';
+  const text=document.createElement('span'); text.textContent=msg;
+  const seen=document.createElement('b'); seen.textContent='✓✓ SEEN';
+  line.append(text,seen);
+  $('sideChatPreview').appendChild(line);
+  $('sideChatPreview').scrollTop=$('sideChatPreview').scrollHeight;
+  if(btn.dataset.human==='true'){
+   botDone=true;update();
+   $('humanChatOverlay').style.display='flex';
+   setTimeout(()=>$('humanChatInput').focus(),80);
+  }
+ });
+});
+$('paywallButton').onclick=()=>{$('paywallNote').textContent='Membership verification unavailable. Access remains locked.';};
+
+// Reliable cumulative time tracker: counts only time while this page is visible,
+// updates smoothly, and persists the elapsed time across reloads and later visits.
+(()=>{
+ const output=$('timeSpent');
+ if(!output)return;
+ const KEY='cb_total_time_ms_v2';
+ let saved=0;
+ try{saved=Math.max(0,Number(localStorage.getItem(KEY))||0)}catch(e){}
+ let sessionStart=document.visibilityState==='visible'?Date.now():null;
+ const format=ms=>{
+  const seconds=Math.floor(ms/1000);
+  const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),sec=seconds%60;
+  return [h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');
+ };
+ const currentTotal=()=>saved+(sessionStart===null?0:Math.max(0,Date.now()-sessionStart));
+ const render=()=>{output.textContent=format(currentTotal())};
+ const persist=()=>{
+  const now=currentTotal(); saved=now;
+  try{localStorage.setItem(KEY,String(Math.floor(saved)))}catch(e){}
+  if(sessionStart!==null)sessionStart=Date.now();
+  render();
+ };
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){persist();sessionStart=null;}
+  else if(sessionStart===null){sessionStart=Date.now();render();}
+ });
+ window.addEventListener('pagehide',persist);
+ window.addEventListener('beforeunload',persist);
+ render(); setInterval(render,250);
+})();
+
+// Permanent inverted mouse + inverted wheel scrolling.
+(()=>{
+ const pointer=document.createElement('div');
+ pointer.id='invertedPointer';
+ document.body.appendChild(pointer);
+ let x=Math.round(window.innerWidth/2), y=Math.round(window.innerHeight/2);
+ let lastX=null,lastY=null;
+ let pointerActive=true;
+ let cursorMultiplier=5; // 5x inverted movement by default
+ let idleTimer=null;
+ const place=()=>{
+   if(pointerActive){pointer.style.left=x+'px';pointer.style.top=y+'px';pointer.style.display='block';}
+ };
+ const resetIdleTimer=()=>{
+   if(idleTimer)clearTimeout(idleTimer);
+   if(pointerActive)idleTimer=setTimeout(()=>{pointerActive=false;pointer.style.display='none';},5000);
+ };
+ // Show a visible pointer immediately; the inactivity countdown begins on first movement.
+ place();
+ document.addEventListener('mousemove',e=>{
+   if(!pointerActive)return;
+   if(lastX===null){lastX=e.clientX;lastY=e.clientY;x=e.clientX;y=e.clientY;place();resetIdleTimer();return;}
+   x=Math.max(0,Math.min(window.innerWidth,x-((e.clientX-lastX)*cursorMultiplier)));
+   y=Math.max(0,Math.min(window.innerHeight,y-((e.clientY-lastY)*cursorMultiplier)));
+   lastX=e.clientX;lastY=e.clientY;place();resetIdleTimer();
+ },{passive:true});
+ window.addEventListener('resize',()=>{x=Math.min(x,window.innerWidth);y=Math.min(y,window.innerHeight);place();});
+ // Each physical click activates the element under the virtual, inverted pointer.
+ document.addEventListener('pointerdown',e=>{
+   if(!pointerActive||e.pointerType==='touch'||e.button!==0)return;
+   e.preventDefault();
+   const target=document.elementFromPoint(x,y);
+   if(!target)return;
+   const control=target.closest('input,textarea,select,[contenteditable="true"]');
+   if(control&&typeof control.focus==='function')control.focus();
+   const clickable=target.closest('button,a,label,input,select,textarea,[role="button"],[data-open-article],.article-card')||target;
+   clickable.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:x,clientY:y,button:0}));
+ },true);
+ document.addEventListener('wheel',e=>{
+   e.preventDefault();
+   window.scrollBy({left:-e.deltaX,top:-e.deltaY,behavior:'auto'});
+ },{passive:false});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)place();});
+ window.setInvertedCursorSpeed=value=>{const n=Number(value);if(Number.isFinite(n))cursorMultiplier=Math.max(.1,Math.min(10,n));};
+ window.setInvertedCursorMode=mode=>{cursorMultiplier=mode==='fast'?5:0.1;const slow=document.getElementById('cursorSlowChoice'),fast=document.getElementById('cursorFastChoice'),label=document.getElementById('cursorSpeedLabel');if(slow)slow.setAttribute('aria-pressed',String(mode!=='fast'));if(fast)fast.setAttribute('aria-pressed',String(mode==='fast'));if(label)label.textContent='Current speed: '+(mode==='fast'?'5× FAST':'10× SLOW');};
+
+})();
+
+
+
+
+
+// Timed ads: one featured image after 10s; second ad after 60s includes
+// a user-initiated YouTube play control; further ads begin after 60s.
+(()=>{
+ const layer=$('adPopupLayer'); if(!layer)return;
+ layer.addEventListener('click',e=>{
+  const close=e.target.closest?.('.ad-popup-close');
+  if(!close)return;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  close.closest('.ad-popup')?.remove();
+ },true);
+ const youtubeUrl='https://www.youtube.com/watch?v=QDia3e12czc';
+ const promos=[
+  ['ARCHIVE ACCESS','The page you were looking for has moved. The archive remembers.','OPEN THE ARCHIVE'],
+  ['MYSTERY DELIVERY','A package is waiting under a name that is almost yours.','CHECK DELIVERY'],
+  ['SIGNAL RESTORE','Your connection is stable. The message is not.','RESTORE SIGNAL'],
+  ['LOST & FOUND','One item was returned today. Nobody remembers losing it.','VIEW THE ITEM'],
+  ['NIGHT CLASS','A new lesson has appeared on your timetable. No room number.','SEE TIMETABLE'],
+  ['CAMPUS DEAL','Today only: a mystery offer selected by absolutely nobody.','REVEAL OFFER'],
+  ['WEATHER DESK','Forecast: unclear skies and a chance of familiar footsteps.','CHECK FORECAST'],
+  ['PHOTO VAULT','A new image has been added to the shared folder.','VIEW PHOTO'],
+  ['STUDENT EXPRESS','Your request is being processed by an unknown department.','TRACK REQUEST']
+ ];
+ let sequence=0;
+ function addAd(featuredImage=false, videoAd=false){
+  const promo=promos[Math.floor(Math.random()*promos.length)];
+  const card=document.createElement('section');
+  card.className='ad-popup';
+  card.setAttribute('role','dialog');
+  card.setAttribute('aria-label','Advertisement');
+  card.setAttribute('dir','ltr');
+  card.style.direction='ltr';
+  card.style.textAlign='left';
+  const adNumber=sequence++;
+  card.style.zIndex=String(100000+adNumber);
+  card.style.top=`${Math.min(24+(adNumber%4)*24,96)}px`;
+  card.style.left=`${Math.min(24+(adNumber%4)*24,Math.max(24,window.innerWidth-390))}px`;
+  card.innerHTML=`
+   <div class="ad-popup-head">
+    <span>UNKNOWN BROADCAST · SPONSORED</span>
+    <button class="ad-popup-close" type="button" aria-label="Close advertisement">×</button>
+   </div>
+   <div class="ad-popup-content" dir="ltr">
+    <div class="ad-popup-kicker">CAMPUS BULLETIN · AD ${adNumber+1}</div>
+    <h3></h3><p></p>
+    ${videoAd ? `<div class="ad-video-panel" style="margin:12px 0;padding:12px;background:#211614;color:#fff3d6;border:1px solid #b98c43"><strong>VIDEO MESSAGE</strong><p style="color:#fff3d6">Click below to play the linked video.</p><button class="ad-video-play" type="button" style="padding:10px 14px;background:#f1cf55;color:#301515;border:1px solid #b98c43;font-weight:700;cursor:pointer">▶ PLAY VIDEO</button></div>` : ''}
+    <div class="ad-popup-generated"></div>
+    <button class="ad-popup-cta" type="button"></button>
+    <div class="ad-popup-foot">DEMO AD · FICTIONAL CONTENT</div>
+   </div>`;
+  card.querySelector('h3').textContent=videoAd?'SPECIAL VIDEO MESSAGE':(featuredImage?'FEATURED MESSAGE':promo[0]);
+  card.querySelector('p').textContent=videoAd?'A video message is ready. Playback starts only when you choose to play it.':(featuredImage?'A special announcement has arrived. Take a moment to look.':promo[1]);
+  card.querySelector('.ad-popup-generated').textContent=
+   videoAd?'Video link available by request.':(featuredImage?'Featured image announcement.':('Random offer: '+promo[2]+' — Offer code: '+Math.random().toString(36).slice(2,8).toUpperCase()));
+  card.querySelector('.ad-popup-cta').textContent=videoAd?'CLOSE MESSAGE':(featuredImage?'WATCH VIDEO':promo[2]);
+  card.querySelector('.ad-popup-close').addEventListener('click',e=>{
+   e.preventDefault(); e.stopPropagation(); card.remove();
+  });
+  if(videoAd){
+   card.querySelector('.ad-video-play').addEventListener('click',e=>{
+    e.preventDefault(); e.stopPropagation();
+    window.open(youtubeUrl,'_blank','noopener,noreferrer');
+   });
+  }
+  card.querySelector('.ad-popup-cta').addEventListener('click',e=>{
+   e.preventDefault(); e.stopPropagation();
+   if(videoAd){card.remove();return;}
+   if(featuredImage){
+    window.open(youtubeUrl,'_blank','noopener,noreferrer');
+    return;
+   }
+   if(Math.random()<0.10){
+    window.open(youtubeUrl,'_blank','noopener,noreferrer');
+   } else {
+    window.openTabStorm?.();
+   }
+  });
+  layer.appendChild(card);
+ }
+ function addTextBatch(){ addAd(false); addAd(false); addAd(false); }
+
+ // Featured ad, followed by a much noisier stream of fictional ads.
+ window.setTimeout(()=>addAd(true,false),5000);
+ window.setTimeout(()=>addAd(false,true),15000);
+ // Three ads every 12 seconds; each remains individually closable.
+ window.setTimeout(()=>{
+  addTextBatch();
+  window.setInterval(addTextBatch,12000);
+ },12000);
+})();
+document.getElementById('cursorSlowChoice')?.addEventListener('click',()=>window.setInvertedCursorMode('slow'));
+document.getElementById('cursorFastChoice')?.addEventListener('click',()=>window.setInvertedCursorMode('fast'));
+window.setInvertedCursorMode?.('fast');
+</script>
+
+<!-- Safe in-page simulation of a 100-tab browser prank; does not open real browser tabs. -->
+<style>
+#tabStormLaunch{position:fixed;left:16px;bottom:16px;z-index:89999;background:#101711;color:#c7d0bd;border:1px solid #87977a;padding:12px 14px;font:10px 'DM Mono';letter-spacing:1px;box-shadow:0 0 16px #000;cursor:pointer}
+#tabStorm{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:18px}
+#tabStorm[aria-hidden="false"]{display:flex}
+#tabStormWindow{width:min(900px,96vw);max-height:88vh;overflow:auto;background:#0b100d;border:1px solid #829475;box-shadow:0 0 0 1px #000,0 18px 60px #000;color:#d5dfcf;padding:18px}
+#tabStormHead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #52624f;padding-bottom:12px;margin-bottom:14px}
+#tabStormHead h2{font:16px 'DM Mono';margin:0;color:#d5dfcf}
+#tabStormClose{background:#263328;color:#dce8d2;border:1px solid #829475;padding:9px 12px}
+#tabStormGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px}
+.sim-tab{min-height:54px;border:1px solid #455342;background:linear-gradient(#1a241c,#0d130f);padding:8px;font:9px 'DM Mono';color:#b8c5b1;display:flex;align-items:center;gap:7px;overflow:hidden}
+.sim-tab i{width:8px;height:8px;border-radius:50%;background:#8a9a78;flex:none;box-shadow:0 0 7px #8a9a78}
+#tabStormNote{font:10px 'DM Mono';color:#98a591;margin:12px 0 0}
+.cursor-speed-control{border:1px solid #52624f;background:#101811;padding:12px;margin:0 0 14px;color:#cbd8c2;font:10px 'DM Mono'}
+.cursor-speed-control label{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.cursor-speed-control input{width:100%;accent-color:#a2b38c;cursor:pointer}.cursor-speed-ends{display:flex;justify-content:space-between;color:#91a08e;font-size:9px;margin-top:5px}
+</style>
+<div id="tabStorm" aria-hidden="true" role="dialog" aria-modal="true" aria-label="100 tab simulation">
+ <section id="tabStormWindow">
+  <header id="tabStormHead"><h2>100 TABS · BROWSER SIMULATION</h2><button id="tabStormClose" type="button">CLOSE ALL</button></header>
+  <div class="cursor-speed-control">
+   <div class="cursor-speed-ends" style="justify-content:flex-start;gap:12px;margin:0 0 10px">
+    <button type="button" id="cursorSlowChoice" aria-pressed="false">10× SLOW</button>
+    <button type="button" id="cursorFastChoice" aria-pressed="true">5× FAST</button>
+   </div>
+   <p id="cursorSpeedLabel">Current speed: 5× FAST</p>
+  </div>
+  <div id="tabStormGrid"></div>
+  <p id="tabStormNote">100 simulated tabs shown inside this page. No external browser tabs or windows are opened.</p>
+ </section>
+</div>
+<script>
+(()=>{
+ const overlay=document.getElementById('tabStorm');
+ const grid=document.getElementById('tabStormGrid');
+ const close=document.getElementById('tabStormClose');
+ const speed=document.getElementById('cursorSpeed');
+ const speedLabel=document.getElementById('cursorSpeedLabel');
+ if(!overlay||!grid||!close)return;
+ const updateSpeed=()=>{const v=Number(speed.value);if(window.setInvertedCursorSpeed)window.setInvertedCursorSpeed(v);speedLabel.textContent=v<=0.0201?'50× SLOW':(v>=49.99?'50× FAST':(v<1?`${(1/v).toFixed(1)}× SLOW`:`${v.toFixed(1)}× FAST`));};
+ if(speed){speed.addEventListener('input',updateSpeed);updateSpeed();}
+ const labels=['UNKNOWN SIGNAL','CAMPUS BULLETIN','ARCHIVE NOT FOUND','BROADCAST 06','UNTITLED PAGE'];
+ for(let i=1;i<=100;i++){
+  const tab=document.createElement('div');tab.className='sim-tab';
+  const led=document.createElement('i');const name=document.createElement('span');
+  name.textContent=String(i).padStart(2,'0')+' · '+labels[(i-1)%labels.length];
+  tab.append(led,name);grid.appendChild(tab);
+ }
+ function dismiss(){overlay.setAttribute('aria-hidden','true');}
+ window.openTabStorm=()=>overlay.setAttribute('aria-hidden','false');
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.getAttribute('aria-hidden')==='false')dismiss();});
+})();
+
+document.getElementById('cursorSlowChoice')?.addEventListener('click',()=>window.setInvertedCursorMode('slow'));
+document.getElementById('cursorFastChoice')?.addEventListener('click',()=>window.setInvertedCursorMode('fast'));
+window.setInvertedCursorMode?.('fast');
+</script>
+
+
+<!-- Deliberately irritating but dismissible click-check. -->
+<style>
+#rageCaptcha{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:18px;font-family:'DM Mono',monospace}
+#rageCaptcha .captcha-card{width:min(390px,100%);background:#f0eee8;color:#151515;border:4px solid #8b211b;box-shadow:12px 12px 0 #000;padding:20px}
+#rageCaptcha .captcha-top{font-size:10px;letter-spacing:2px;color:#8b211b}
+#rageCaptcha h2{font:900 24px/1.1 'Space Grotesk',sans-serif;margin:12px 0}
+#rageCaptcha p{font:12px/1.6 'DM Mono',monospace}
+#rageCaptcha label{display:flex;gap:12px;align-items:center;border:2px solid #222;padding:14px;margin:16px 0;font-size:12px;cursor:pointer}
+#rageCaptcha input{width:22px;height:22px}
+#rageCaptcha .captcha-actions{display:flex;gap:8px}
+#rageCaptcha button{flex:1;padding:12px;border:2px solid #222;background:#8b211b;color:#fff;font-weight:900;cursor:pointer}
+#rageCaptcha button.secondary{background:#ddd;color:#222}
+</style>
+<div id="rageCaptcha" role="dialog" aria-modal="true" aria-labelledby="rageCaptchaTitle">
+ <div class="captcha-card">
+  <div class="captcha-top">CAMPUS SECURITY CHECK · ERROR 0x004</div>
+  <h2 id="rageCaptchaTitle">I'M NOT HUMAN.</h2>
+  <p>Confirm that you are not a human before continuing. This check appears after every click. Naturally.</p>
+  <label><input id="rageCaptchaCheck" type="checkbox"> I'M NOT HUMAN</label>
+  <div class="captcha-actions">
+   <button id="rageCaptchaVerify" type="button">VERIFY & CONTINUE</button>
+   <button id="rageCaptchaClose" class="secondary" type="button">CLOSE</button>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+ const gate=document.getElementById('rageCaptcha');
+ const check=document.getElementById('rageCaptchaCheck');
+ if(!gate||!check)return;
+ let pending=null,bypass=false;
+ const excluded=el=>!!el.closest('#rageCaptcha,.ad-popup-close');
+ document.addEventListener('click',e=>{
+  if(bypass||gate.style.display==='flex'||excluded(e.target))return;
+  // Only intercept actual page interactions, not clicks on the empty background.
+  const target=e.target.closest('button,a,input,select,textarea,label,[role="button"],[data-open-article],.article-card');
+  if(!target)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  pending=target;
+  check.checked=false;
+  gate.style.display='flex';
+ },true);
+ document.getElementById('rageCaptchaVerify').addEventListener('click',()=>{
+  if(!check.checked){
+   check.focus();
+   document.getElementById('rageCaptchaTitle').textContent='CHECK FAILED. AGAIN.';
+   return;
+  }
+  gate.style.display='none';
+  const target=pending;pending=null;
+  if(target&&target.isConnected){
+   bypass=true;
+   target.click();
+   bypass=false;
+  }
+ });
+ document.getElementById('rageCaptchaClose').addEventListener('click',()=>{
+  gate.style.display='none';pending=null;check.checked=false;
+ });
+})();
+</script>
+
+
+<style id="extra-rage-features">
+#rageTicker{position:sticky;top:0;z-index:9000;background:#f2c94c;color:#17120a;border-bottom:3px solid #8b211b;overflow:hidden;height:30px;display:flex;align-items:center;font:900 11px 'DM Mono',monospace;letter-spacing:1px}
+#rageTicker span{white-space:nowrap;display:inline-block;padding-left:100%;animation:rageTickerMove 28s linear infinite}
+@keyframes rageTickerMove{to{transform:translateX(-100%)}}
+#rageProgress{position:fixed;top:0;left:0;height:5px;width:0;background:#f2c94c;z-index:100000;box-shadow:0 0 0 1px #8b211b;transition:width .25s}
+#rageToast{position:fixed;left:18px;bottom:18px;z-index:100001;max-width:min(340px,calc(100vw - 36px));background:#17120f;color:#f2c94c;border:2px solid #f2c94c;padding:13px 16px;font:11px/1.5 'DM Mono',monospace;box-shadow:7px 7px 0 #8b211b;display:none}
+#rageToast button{float:right;margin-left:12px;background:transparent;color:#f2c94c;border:1px solid #f2c94c;cursor:pointer}
+#rageNewsletter{position:fixed;right:18px;bottom:18px;z-index:8999;width:min(310px,calc(100vw - 36px));background:#eee9dd;color:#17120f;border:3px solid #8b211b;padding:16px;box-shadow:8px 8px 0 #000;display:none;font-family:'DM Mono',monospace}
+#rageNewsletter h3{font:900 19px 'Space Grotesk',sans-serif;margin:0 0 8px}
+#rageNewsletter p{font-size:11px;line-height:1.5}
+#rageNewsletter button{padding:8px 10px;border:2px solid #17120f;background:#f2c94c;color:#17120f;font-weight:900;cursor:pointer;margin:4px 4px 0 0}
+#rageNewsletter button:last-child{background:#ddd}
+#rageNotice{background:#8b211b;color:#fff;text-align:center;padding:8px 12px;font:900 10px 'DM Mono',monospace;letter-spacing:1px}
+@media(max-width:600px){#rageTicker{height:34px}#rageNewsletter{right:10px;bottom:10px}}
+</style>
+<div id="rageProgress" aria-hidden="true"></div>
+<div id="rageTicker" aria-label="Scrolling campus notices"><span>URGENT: YOUR SESSION IS BEING REVIEWED · NOTICE: THE CANTEEN IS STILL CLOSED · SYSTEM UPDATE AVAILABLE (NOT REALLY) · PLEASE DO NOT ENJOY YOUR VISIT · URGENT: YOUR SESSION IS BEING REVIEWED ·</span></div>
+<div id="rageNotice">NOTICE 0041: THIS WEBSITE HAS DETECTED THAT YOU ARE READING. PLEASE CONTINUE READING.</div>
+<div id="rageToast" role="status" aria-live="polite"><button type="button" id="rageToastClose" aria-label="Dismiss notice">X</button><span id="rageToastText"></span></div>
+<div id="rageNewsletter" role="dialog" aria-label="Unwanted newsletter">
+ <h3>WAIT! ONE MORE THING.</h3>
+ <p>You have been selected to receive absolutely essential campus updates. This decision has already been made.</p>
+ <button type="button" id="rageSubscribe">SUBSCRIBE ME</button>
+ <button type="button" id="rageNewsletterClose">NOT NOW (WRONG)</button>
+</div>
+<script id="extra-rage-behavior">
+(()=>{
+ const progress=document.getElementById('rageProgress');
+ const toast=document.getElementById('rageToast');
+ const toastText=document.getElementById('rageToastText');
+ const messages=[
+  'Your patience score has been recalculated: insufficient.',
+  'We noticed you moved your mouse. This has been logged.',
+  'Loading convenience… convenience not found.',
+  'Your scroll request is important to us. Please keep scrolling.',
+  'Breaking: absolutely nothing has changed.',
+  'Session quality: technically a session.'
+ ];
+ let toastTimer;
+ function showToast(message){
+  if(!toast||!toastText)return;
+  toastText.textContent=message;toast.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{toast.style.display='none'},6500);
+ }
+ document.getElementById('rageToastClose')?.addEventListener('click',()=>toast.style.display='none');
+ window.addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0;
+  if(progress)progress.style.width=pct+'%';
+ },{passive:true});
+ let msgIndex=0;
+ setInterval(()=>{showToast(messages[msgIndex++%messages.length]);},27000);
+ setTimeout(()=>{
+  const box=document.getElementById('rageNewsletter');
+  if(box)box.style.display='block';
+ },35000);
+ document.getElementById('rageNewsletterClose')?.addEventListener('click',()=>{
+  const box=document.getElementById('rageNewsletter');if(box)box.style.display='none';
+  showToast('Dismissal recorded. We may ask again.');
+ });
+ document.getElementById('rageSubscribe')?.addEventListener('click',()=>{
+  const box=document.getElementById('rageNewsletter');if(box)box.style.display='none';
+  showToast('Subscription request received. No actual emails will be sent.');
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)showToast('WELCOME BACK. WE KEPT YOUR PLACE.');
+ });
+})();
+</script>
+
+
+<style id="multilingual-ad-overload-css">
+#adOverloadWall{position:fixed;inset:0;z-index:5200;display:none;pointer-events:none;overflow:hidden;padding:10px;box-sizing:border-box;background:rgba(9,7,8,.34);backdrop-filter:blur(1px)}
+#adOverloadWall.active{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+.ad-overload-card{pointer-events:auto;position:relative;min-width:0;min-height:0;overflow:auto;padding:16px 14px 12px;background:#f1e8d6;color:#17120f;border:3px solid #a62c22;box-shadow:7px 7px 0 rgba(0,0,0,.72);font-family:'DM Mono',monospace;animation:adFloat 5.8s ease-in-out infinite alternate;transform-origin:center;overflow-wrap:anywhere}
+.ad-overload-card:nth-child(3n){background:#f4d45d;border-color:#201710;animation-delay:-1.7s}
+.ad-overload-card:nth-child(3n+1){animation-delay:-.8s}
+.ad-overload-card:nth-child(4n){background:#e6d9e9;border-color:#54234f;animation-duration:7s}
+.ad-overload-card h3{font:900 clamp(16px,2vw,25px)/1.05 'Space Grotesk',sans-serif;margin:12px 24px 9px 0}
+.ad-overload-card p{font:12px/1.55 'DM Mono',monospace;margin:8px 0}
+.ad-overload-card .ad-tag{font-size:9px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase}
+.ad-overload-card .ad-cta{display:inline-block;margin-top:8px;padding:9px 11px;background:#8b211b;color:#fff;border:0;font:900 10px 'DM Mono',monospace}
+.ad-overload-card .ad-x{position:absolute;right:7px;top:7px;width:30px;height:30px;background:#17120f;color:#fff;border:2px solid #fff;font-weight:900;font-size:16px;cursor:pointer;z-index:2}
+.ad-overload-card.sim-virus{background:#17120f;color:#ffdb58;border:3px solid #e13b31}
+.ad-overload-card.sim-virus .ad-cta{background:#e13b31}
+#adOverloadControls{position:fixed;right:12px;top:12px;z-index:5300;display:none;pointer-events:auto}
+#adOverloadControls button{background:#17120f;color:#fff;border:2px solid #f4d45d;padding:12px 14px;font:900 11px 'DM Mono',monospace;cursor:pointer;box-shadow:4px 4px 0 #a62c22}
+#adOverloadWall.active~#adOverloadControls{display:block}
+@keyframes adFloat{0%{transform:translateY(-3px) rotate(-.35deg)}100%{transform:translateY(4px) rotate(.35deg)}}
+@media(max-width:760px){
+ #adOverloadWall.active{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(110px,1fr));overflow:auto}
+ .ad-overload-card{padding:13px 10px 10px}
+ .ad-overload-card p{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.ad-overload-card{animation:none}}
+</style>
+<div id="adOverloadWall" aria-label="Fictional multilingual advertisement overlay"></div>
+<div id="adOverloadControls"><button type="button" id="adOverloadDismiss">CLOSE ALL ADS ×</button></div>
+<script id="multilingual-ad-overload-js">
+(()=>{
+ const wall=document.getElementById('adOverloadWall');
+ const closeAll=document.getElementById('adOverloadDismiss');
+ if(!wall||!closeAll)return;
+ const creatives=[
+  {lang:'中文广告 · 限时优惠',title:'你的注意力属于我们！',body:'恭喜！你已被选中查看校园年度最重要、其实并不重要的优惠。',cta:'立即查看'},
+  {lang:'ESPAÑOL · OFERTA URGENTE',title:'¡NO CIERRES ESTA VENTANA!',body:'Has ganado un cupón imaginario. La oferta termina cuando cierres esta tarjeta.',cta:'VER OFERTA'},
+  {lang:'日本語 · お知らせ',title:'今すぐ確認してください！',body:'あなたの閲覧時間は大切です。こちらの架空のお知らせもご確認ください。',cta:'確認する'},
+  {lang:'FRANÇAIS · ALERTE PROMO',title:'ATTENDEZ ! UNE OFFRE !',body:'Une promotion totalement fictive vient de trouver votre écran.',cta:'DÉCOUVRIR'},
+  {lang:'हिन्दी विज्ञापन · अभी देखें',title:'रुकिए! आपके लिए खास सूचना',body:'यह एक काल्पनिक कैंपस ऑफ़र है। आपका ध्यान देने के लिए धन्यवाद (या नहीं)।',cta:'अभी देखें'},
+  {lang:'العربية · إعلان عاجل',title:'لحظة! لا تفوّت العرض',body:'هذا إعلان تجريبي خيالي. لا توجد جائزة حقيقية، فقط المزيد من الإزعاج.',cta:'اعرف المزيد'},
+  {lang:'DEUTSCH · SONDERANGEBOT',title:'BITTE NICHT WEGKLICKEN!',body:'Ein völlig erfundenes Angebot wartet auf Ihre Aufmerksamkeit.',cta:'JETZT ANSEHEN'},
+  {lang:'PORTUGUÊS · ANÚNCIO',title:'EI! OLHE PARA ESTE ANÚNCIO!',body:'Uma promoção fictícia apareceu. Sim, outra. Não, não é importante.',cta:'VER AGORA'},
+  {lang:'ITALIANO · AVVISO',title:'FERMATI! UN ALTRO ANNUNCIO!',body:'Questa offerta è inventata, ma la sua insistenza è molto reale.',cta:'SCOPRI'},
+  {lang:'한국어 · 긴급 광고',title:'잠깐만요! 광고를 확인하세요',body:'실제 혜택은 없는 가상 광고입니다. 그래도 눈길은 끌죠?',cta:'확인하기'},
+  {lang:'РУССКАЯ РЕКЛАМА',title:'НЕ УХОДИТЕ! СМОТРИТЕ!',body:'Это вымышленное объявление. Оно существует только ради раздражения.',cta:'ОТКРЫТЬ'},
+  {lang:'ENGLISH · SYSTEM NOTICE',title:'YOU HAVE BEEN SELECTED.',body:'Selected for absolutely nothing. This is a fictional campus advertisement.',cta:'FIND OUT'}
+ ];
+ const virus={
+  lang:'SIMULATED VIRUS ALERT · FICTIONAL AD',
+  title:'⚠ DEMO ONLY: FAKE VIRUS WARNING',
+  body:'This is a harmless visual prop for the Ragebait UI project. No scan is running, no device is infected, and no files are being accessed.',
+  cta:'CLOSE THIS FAKE ALERT',
+  virus:true
+ };
+ let shown=0,timer=null;
+ function addCard(item){
+  const card=document.createElement('section');
+  card.className='ad-overload-card'+(item.virus?' sim-virus':'');
+  const tag=document.createElement('div');tag.className='ad-tag';tag.textContent=item.lang;
+  const x=document.createElement('button');x.className='ad-x';x.type='button';x.textContent='×';x.setAttribute('aria-label','Close this advertisement');
+  x.addEventListener('click',()=>{card.remove();if(!wall.querySelector('.ad-overload-card'))wall.classList.remove('active')});
+  const h=document.createElement('h3');h.textContent=item.title;
+  const p=document.createElement('p');p.textContent=item.body;
+  const c=document.createElement('button');c.className='ad-cta';c.type='button';c.textContent=item.cta;
+  c.addEventListener('click',()=>{c.textContent='THIS WAS JUST AN AD';p.textContent='No external page opened. You have successfully clicked a fictional advertisement.'});
+  card.append(x,tag,h,p,c);wall.append(card);shown++;
+ }
+ function fillWall(){
+  wall.replaceChildren();
+  wall.classList.add('active');
+  // Nine tiles cover the viewport on desktop; mobile uses a scrollable grid.
+  for(let i=0;i<9;i++){
+   const item=(shown%5===4&&i===4)?virus:creatives[(shown+i)%creatives.length];
+   addCard(item);
+  }
+ }
+ closeAll.addEventListener('click',()=>{
+  wall.classList.remove('active');wall.replaceChildren();
+  if(timer){clearInterval(timer);timer=null}
+ });
+ // First full-screen wave after a short delay, then periodic waves if dismissed.
+ window.setTimeout(()=>{
+  fillWall();
+  timer=window.setInterval(()=>{
+   if(!wall.classList.contains('active'))fillWall();
+  },26000);
+ },45000);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&wall.classList.contains('active'))closeAll.click();
+ });
+})();
+</script>
+
+<script id="full-cookie-consent-js">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const gate=$('legalGate');
+ if(!gate)return;
+ let legalDocIndex=0,legalPageIndex=0,legalSeconds=30,legalTimerHandle=null,legalGateActive=true;
+ const legalDocs=[
+ {title:'Terms and Conditions',kicker:'CAMPUS BULLETIN / TERMS OF USE',subtitle:'Ten pages covering portal access, account responsibilities, communications, and service limitations.',agree:'I agree to the Terms and Conditions for this demonstration.',pages:[
+  ['1. Purpose and scope','These terms describe the conditions for using the Campus Bulletin student information portal. The portal shown here is a design demonstration and is not an official college service.','Please review each page in sequence.'],
+  ['2. Eligibility and account details','Users are responsible for ensuring that information they enter into a real service is accurate and current. This demonstration does not create or verify a student account.','Account credentials should never be shared with another person.'],
+  ['3. Acceptable use','Portal features are intended for ordinary information access, communication preference review, and student support demonstrations. Users should not attempt to disrupt services or misuse another person’s information.','This clause is illustrative and has no legal effect.'],
+  ['4. Communications','A real campus service may send administrative notices, timetable updates, or service announcements. Communication preferences should be presented clearly and should be changeable by the account holder.','This demo does not send email or notifications.'],
+  ['5. Service availability','A production portal may be updated, temporarily unavailable, or changed to maintain reliability. Important service changes should be communicated through an appropriate channel.','No live service is connected to this page.'],
+  ['6. Intellectual property','Portal text, visual layouts, and interface elements may be protected by applicable intellectual-property rules. Users should respect ownership notices and permitted-use conditions.','All content here is fictional demonstration copy.'],
+  ['7. Privacy responsibilities','A real service should explain what information it collects, why it is needed, how long it is retained, and how users can exercise their privacy rights.','This page does not collect or transmit personal information.'],
+  ['8. Changes to these terms','Terms for a real service should include an effective date and describe how material changes will be communicated. Users should be able to review the current version before accepting it.','This sample agreement is not a substitute for legal advice.'],
+  ['9. Limitation and support','A production service should provide an accessible support route and explain the limits of its responsibility in clear language. Users should be able to report errors or request assistance.','Support controls elsewhere on this page are simulated.'],
+  ['10. Acknowledgement','By selecting the agreement control, a user acknowledges that they have reviewed this fictional demonstration document. No legal contract is formed by interacting with this prototype.','End of Terms and Conditions.']
+ ]},
+ {title:'Cookie and Privacy Conditions',kicker:'CAMPUS BULLETIN / COOKIE & PRIVACY NOTICE',subtitle:'Ten separate pages explaining cookie categories, choices, retention, and privacy controls.',agree:'I agree to the Cookie and Privacy Conditions for this demonstration.',pages:[
+  ['1. About this cookie notice','This notice explains how a real website might use essential storage, preference settings, analytics, and other technologies. The categories should be described before a visitor makes a choice.','This prototype does not set cookies.'],
+  ['2. Essential storage','Essential storage may support basic functions such as maintaining a session or remembering a security preference. A real service should explain why each item is necessary.','No session data is stored by this prototype.'],
+  ['3. Preference storage','Preference storage can remember choices such as language, display settings, or accessibility options. Users should be able to change these choices later.','The controls in this prototype are illustrative only.'],
+  ['4. Analytics','Analytics tools may measure aggregate visits and feature use to help improve a service. A real notice should identify the provider, data categories, and applicable opt-out choices.','No analytics provider is connected.'],
+  ['5. Advertising technologies','Some services use advertising technologies to measure or personalize promotions. These should be disclosed clearly, with meaningful choices where required by law.','This demonstration contains no advertising trackers.'],
+  ['6. Information sharing','A real privacy notice should identify the types of service providers that may process information and explain the safeguards that apply.','No information is shared from this page.'],
+  ['7. Retention periods','Storage should not be kept longer than needed for its stated purpose. A real service should explain retention periods or the criteria used to determine them.','This prototype retains no cookie data.'],
+  ['8. Managing your choices','Visitors should be able to revisit privacy settings and withdraw optional consent without unnecessary friction. Required storage and optional storage should be distinguished.','This is a fictional interface exercise, not a live consent manager.'],
+  ['9. Your privacy rights','Depending on location and applicable law, people may have rights to access, correct, delete, or object to certain uses of their information. A real service should explain how to make a request.','No personal-data request can be made through this prototype.'],
+  ['10. Final acknowledgement','This final page summarises the fictional cookie and privacy conditions. Selecting the agreement control completes the simulated review only. It does not authorise real tracking or data collection.','End of Cookie and Privacy Conditions.']
+ ]}
+];
+ function renderLegalPage(){
+  const doc=legalDocs[legalDocIndex],page=doc.pages[legalPageIndex];
+  gate.className='legal-gate '+(legalDocIndex===1?'privacy-mode':'terms-mode');
+  $('legalKicker').textContent=doc.kicker;
+  $('legalTitle').textContent=doc.title;
+  $('legalSubtitle').textContent=doc.subtitle;
+  $('legalPageCount').textContent=`PAGE ${legalPageIndex+1} OF 10`;
+  $('legalProgressBar').style.width=((legalPageIndex+1)*10)+'%';
+  const heading=document.createElement('h3');heading.textContent=page[0];
+  const paragraph=document.createElement('p');paragraph.textContent=page[1];
+  const note=document.createElement('p');note.className='legal-small';note.textContent=page[2];
+  $('legalPage').replaceChildren(heading,paragraph,note);
+  $('legalPrevious').disabled=legalPageIndex===0;
+  $('legalNext').style.display=legalPageIndex===9?'none':'inline-block';
+  $('legalRead').style.display=legalPageIndex===9?'inline-block':'none';
+  $('legalAgreement').style.display='none';
+  $('legalAgree').checked=false;$('legalAgreeButton').disabled=true;
+  $('legalAgreeText').textContent=doc.agree;
+  $('legalAgreeButton').textContent=legalDocIndex===0?'AGREE TO TERMS':'ACCEPT COOKIES AND CONTINUE';
+  $('legalRead').disabled=false;$('legalMessage').textContent='';
+ }
+ function startLegalTimer(){
+  clearInterval(legalTimerHandle);legalSeconds=30;
+  $('legalTimer').textContent='Reading period: 30 seconds';
+  legalTimerHandle=setInterval(()=>{
+   legalSeconds=Math.max(0,legalSeconds-1);
+   $('legalTimer').textContent=legalSeconds===0?'Reading period complete':'Reading period: '+legalSeconds+' seconds';
+   if(legalSeconds===0)clearInterval(legalTimerHandle);
+  },1000);
+ }
+ function finish(){
+  clearInterval(legalTimerHandle);legalGateActive=false;gate.style.display='none';
+  document.body.classList.remove('legal-gate-active');
+  const status=document.createElement('div');
+  status.id='consentCompleteNotice';status.textContent='TERMS REVIEWED · PRIVACY NOTICE ACKNOWLEDGED · DEMO ONLY';
+  status.style.cssText='position:fixed;bottom:12px;left:12px;z-index:8000;background:#17120f;color:#f2c94c;border:1px solid #f2c94c;padding:8px 10px;font:10px monospace';
+  document.body.append(status);
+  setTimeout(()=>status.remove(),5000);
+ }
+ $('legalPrevious').addEventListener('click',()=>{if(legalPageIndex>0){legalPageIndex--;renderLegalPage()}});
+ $('legalNext').addEventListener('click',()=>{if(legalPageIndex<9){legalPageIndex++;renderLegalPage()}});
+ $('legalRead').addEventListener('click',()=>{
+  if(legalSeconds>0){
+   $('legalMessage').textContent='Reading period incomplete. The 30-second timer has restarted.';
+   startLegalTimer();return;
+  }
+  $('legalMessage').textContent='Reading period complete. Please confirm below.';
+  $('legalAgreement').style.display='block';$('legalRead').disabled=true;
+ });
+ $('legalAgree').addEventListener('change',()=>{$('legalAgreeButton').disabled=!$('legalAgree').checked});
+ $('legalAgreeButton').addEventListener('click',()=>{
+  if(!$('legalAgree').checked)return;
+  if(legalDocIndex===0){
+   legalDocIndex=1;legalPageIndex=0;renderLegalPage();startLegalTimer();
+  }else finish();
+ });
+ // No close button: this is the required opening stage, but it collects no real data.
+ renderLegalPage();startLegalTimer();
+})();
+</script>
+
+
+<style id="maximum-ad-chaos-css">
+/* Extra ad chaos: deliberately crowded, but the consent gate and close controls remain usable. */
+#adOverloadWall{z-index:5200!important}
+#adOverloadControls{z-index:5300!important}
+#rageAdStorm{position:fixed;inset:0;z-index:5400;pointer-events:none;overflow:hidden}
+.rage-storm-ad{position:absolute;pointer-events:auto;width:min(340px,calc(100vw - 28px));max-height:44vh;overflow:auto;background:#fff0bd;color:#17120f;border:4px double #9b241c;box-shadow:10px 10px 0 #000;padding:15px 16px 13px;font-family:'DM Mono',monospace;animation:stormEnter .42s cubic-bezier(.2,.8,.2,1) both;overflow-wrap:anywhere}
+.rage-storm-ad:nth-child(3n){background:#dff4f2;border-color:#164d54}
+.rage-storm-ad:nth-child(3n+1){background:#f5d9ed;border-color:#632650}
+.rage-storm-ad h3{font:900 22px/1.04 'Space Grotesk',sans-serif;margin:10px 26px 8px 0}
+.rage-storm-ad p{font:11px/1.5 'DM Mono',monospace}
+.rage-storm-ad .storm-x{position:absolute;right:6px;top:6px;width:29px;height:29px;border:2px solid #fff;background:#17120f;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.rage-storm-ad button:not(.storm-x){border:0;background:#8b211b;color:#fff;padding:9px 11px;font:900 10px 'DM Mono',monospace;cursor:pointer}
+#rageAdBanner{position:fixed;left:0;right:0;top:36px;z-index:5150;display:none;pointer-events:none;background:#f4d45d;color:#17120f;border-block:3px solid #8b211b;padding:10px;text-align:center;font:900 11px 'DM Mono',monospace;letter-spacing:1px}
+#rageAdBanner.active{display:block;animation:bannerJolt .55s ease-in-out 3}
+@keyframes stormEnter{from{transform:translateY(-45px) rotate(-4deg) scale(.8);opacity:0}to{transform:translateY(0) rotate(0) scale(1);opacity:1}}
+@keyframes bannerJolt{0%,100%{transform:translateX(0)}25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.rage-storm-ad,#rageAdBanner.active{animation:none}}
+</style>
+<div id="rageAdBanner" role="status">BREAKING ADVERTISEMENT: YOU ARE STILL LOOKING AT THIS WEBSITE.</div>
+<div id="rageAdStorm" aria-label="Extra fictional advertisement popups"></div>
+<script id="maximum-ad-chaos-js">
+(()=>{
+ const storm=document.getElementById('rageAdStorm');
+ const banner=document.getElementById('rageAdBanner');
+ if(!storm||!banner)return;
+ const notices=[
+  ['MANDARIN · 限时广告','别走！还有一个广告！','这是一个虚构的校园广告。没有真实优惠，只有更多弹窗。','立即查看'],
+  ['ESPAÑOL · ANUNCIO','¡OTRA OFERTA PARA TI!','Este anuncio es ficticio. Tu pantalla merece un descanso.','VER MÁS'],
+  ['HINDI · विज्ञापन','रुकिए! एक और विज्ञापन!','यह केवल एक काल्पनिक विज्ञापन है। कोई असली ऑफ़र नहीं।','देखें'],
+  ['FRANÇAIS · PUBLICITÉ','NE PARTEZ PAS !','Une publicité fictive de plus. Oui, encore une.','VOIR'],
+  ['ENGLISH · URGENT','CONGRATULATIONS. ANOTHER AD.','You have unlocked absolutely nothing. This is a fictional promotion.','CONTINUE'],
+  ['日本語 · 広告','まだ見ていますか？','これは架空の広告です。画面を閉じても大丈夫です。','見る'],
+  ['DEUTSCH · ANZEIGE','NOCH EINE ANZEIGE!','Dieses Angebot ist frei erfunden und völlig unnötig.','ÖFFNEN'],
+  ['PORTUGUÊS · ANÚNCIO','MAIS UM! VOCÊ CONSEGUE!','Anúncio fictício. Nenhuma oferta real está disponível.','VER']
+ ];
+ let count=0,burstTimer=null,adTimer=null,bannerTimer=null;
+ function spawn(){
+  const item=notices[count++%notices.length];
+  const card=document.createElement('aside');card.className='rage-storm-ad';
+  const x=document.createElement('button');x.className='storm-x';x.type='button';x.textContent='×';x.setAttribute('aria-label','Close advertisement');
+  x.addEventListener('click',()=>card.remove());
+  const tag=document.createElement('div');tag.textContent=item[0];tag.style.cssText='font-size:9px;font-weight:900;letter-spacing:1px';
+  const h=document.createElement('h3');h.textContent=item[1];
+  const p=document.createElement('p');p.textContent=item[2];
+  const c=document.createElement('button');c.type='button';c.textContent=item[3];
+  c.addEventListener('click',()=>{c.textContent='AD ACKNOWLEDGED';p.textContent='You clicked a fictional ad. No external site was opened.'});
+  card.append(x,tag,h,p,c);
+  const maxX=Math.max(8,window.innerWidth-360),maxY=Math.max(80,window.innerHeight-260);
+  card.style.left=(8+Math.random()*maxX)+'px';
+  card.style.top=(48+Math.random()*maxY)+'px';
+  card.style.zIndex=String(1+(count%90));
+  storm.append(card);
+  // Keep the DOM bounded while preserving a dense visual storm.
+  while(storm.children.length>16)storm.firstElementChild.remove();
+ }
+ function burst(){for(let i=0;i<3;i++)spawn()}
+ function showBanner(){
+  banner.classList.add('active');
+  banner.textContent=['BREAKING: ANOTHER AD HAS ARRIVED.','NOTICE: THIS IS A COMPLETELY FICTIONAL PROMOTION.','URGENT: PLEASE IGNORE THIS VERY IMPORTANT AD.'][count%3];
+  setTimeout(()=>banner.classList.remove('active'),4200);
+ }
+ // Begin after the consent stage has had time to complete.
+ setTimeout(()=>{
+  burst();showBanner();
+  burstTimer=setInterval(burst,9000);
+  adTimer=setInterval(spawn,4200);
+  bannerTimer=setInterval(showBanner,17000);
+ },65000);
+ // A small, bounded burst follows normal page interactions; dismiss controls are excluded.
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#rageAdStorm,.ad-popup,#adOverloadWall,#rageCaptcha,.legal-gate,#rageNewsletter'))return;
+  if(e.target.closest('button,a,[role="button"],input,label,.article-card')){
+   if(count%2===0)spawn();
+  }
+ },true);
+ // Keep all popups dismissible with one keyboard shortcut, without trapping the page.
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+   storm.replaceChildren();
+   banner.classList.remove('active');
+  }
+ });
+})();
+</script>
+
+</body>
+</html>
+<style>
+/* Readability pass: preserve the theme while restoring strong contrast. */
+body { filter:none !important; opacity:1 !important; color:#171717 !important; }
+main, .article-column, .sidebar, .panel, .card { opacity:1 !important; }
+p, li, .article-excerpt, .sidebar p { color:#292929; }
+#tabStormWindow { color:#f2f2e9; }
+#cursorSlowChoice[aria-pressed="true"], #cursorFastChoice[aria-pressed="true"] { outline:2px solid #d9ff45; }
+</style>
